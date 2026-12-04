@@ -16,7 +16,7 @@ Bindung wird als Simulationsmeldung ausgegeben. Eine fehlende ausgewählte Adres
 oder ein Portkonflikt wird gemeldet; die Simulation läuft ohne MQTT weiter, ohne
 die Bindung auf alle Adressen zu erweitern. MQTT ist weiterhin eine Ausgabe für
 lesende Panels; eingehende PUBLISH-Nachrichten werden abgewiesen. Einzelheiten
-stehen in [MQTT.md](../MQTT.md).
+stehen in [MQTT.md](MQTT.md).
 
 Beim Schließen des Lupefensters über die Schließen-Schaltfläche (X) wird im Simulationsmodus zuerst eine Ja/Nein-Sicherheitsabfrage angezeigt. Sie weist darauf hin, dass beim Beenden alle derzeitigen Zustandsdaten verloren gehen. „Nein“ ist vorausgewählt. Nur „Ja“ bestätigt das Schließen; andernfalls bleibt die Simulation geöffnet. Während der Abfrage ist das ToolForm nicht bedienbar.
 
@@ -32,7 +32,7 @@ ToolForm bietet F1–F8-Buttons, die mit Shift+Klick auch speichern. Die Tastenk
 gelten mit Fokus in beiden Fenstern einschließlich ihrer Kindcontrols. Bei
 deaktivierter Simulation oder in anderen Modi greifen sie nicht. Kleine ToolForms
 blenden die Ausschnittbuttons bei Platzmangel aus; die Tastatur bleibt nutzbar.
-Details stehen in [LUPENAUSSCHNITTE.md](../LUPENAUSSCHNITTE.md).
+Details stehen in [LUPENAUSSCHNITTE.md](LUPENAUSSCHNITTE.md).
 
 ### Fahrstraßenauswahl
 
@@ -81,6 +81,34 @@ Das Menü soll folgende MenuItems haben:
 - Frame
 
 **Elementname** zeigt ausschließlich die Namen von Signalen, Weichen und Blindzielen an. **Elementnamen (alle)** zeigt die Namen sämtlicher Elementtypen an und hat Vorrang vor der eingeschränkten Anzeige. Sind beide Punkte ausgeschaltet, werden keine Elementnamen angezeigt. Die Regel gilt auch für neu hinzugefügte oder im Editmodus ersetzte Elemente.
+
+## Position der Namensbeschriftungen
+
+Bei horizontalen Signalen (Rotation 0 oder 180 Grad) steht der Elementname
+auf Höhe des Signalfußes auf dessen freier Seite. Bei horizontalen Blindzielen
+steht er entsprechend neben der breiten Dreiecksseite. Der Platz für die
+Zielmelder bleibt frei. Bei Rotation 0 endet der rechtsbündige Name links vom
+Symbol, bei Rotation 180 beginnt er linksbündig rechts davon. Eine Spiegelung
+verschiebt die Beschriftung zusammen mit dem Symbol auf die andere Gleisseite;
+die Schrift bleibt waagerecht und lesbar. Für vertikale Elemente bleibt die
+bisherige Namensposition erhalten.
+
+Bei Weichen steht der Name bei allen vier Drehungen und auch bei Spiegelung
+stets auf der dem abzweigenden Strang gegenüberliegenden Seite. Die Schrift
+bleibt waagerecht. Bei horizontalen Weichen liegt die Textmitte 25 CAD-Einheiten
+von der geraden Gleisachse entfernt, entsprechend dem Abstand der Signalnamen.
+Bei senkrechten Weichen beginnt beziehungsweise endet der Name 25 CAD-Einheiten
+neben der Gleisachse und läuft von ihr weg, damit auch lange Namen auf der freien
+Seite bleiben.
+
+Namen dürfen über die Elementgrenzen hinausragen. Alle Elementnamen liegen in
+einer gemeinsamen CAD-Ebene oberhalb der Elementgrafiken. Dadurch werden sie
+auch bei Zustandsänderungen oder nach dem Hinzufügen beziehungsweise Ersetzen
+eines Nachbarelements zuletzt gezeichnet. Diese Reihenfolge gilt ebenfalls für
+den SVG-Export. Beim Ausblenden, Löschen oder Ersetzen eines Elements wird seine
+Namensebene mit ausgeblendet. Die Ansichtsschalter für Elementnamen gelten
+weiterhin. Kollisionen zwischen Namen werden nicht automatisch aufgelöst;
+die Auswahl per Mausklick verwendet weiterhin das Elementraster.
 
 ## Speicherung der View-Optionen
 

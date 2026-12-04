@@ -2,7 +2,11 @@
 
 Beim Start der Anwendung bzw. Öffnen des MainForm sollen noch keine Daten geladen sein. Der Zustand, ob Daten geladen sind, wird im Flag `isDataLoaded` festgehalten. Wird eines der Button gedrückt, für die die Daten benötigt werden, werden diese entsprechend DataSource geladen und das Flag wird umgeschaltet, damit beim nächsten Anklicken eines Buttons die Daten nicht noch einmal geladen werden.
 
-Wird zwischenzeitlich der `Setup` aufgerufen und die DataSource geändert, wird das Flag `isLoaded` zurückgesetzt.
+Nach jedem erfolgreich gespeicherten `Setup` wird `isDataLoaded` zurückgesetzt
+und der gesamte geladene Datenbestand geleert. Das gilt auch beim Wechsel der
+aktiven [MariaDB-Verbindung](MARIADB_VERBINDUNGEN.md) ohne Änderung der DataSource.
+Alle MariaDB-Lese- und Schreibpfade lösen dieselbe aktive Profil-ID auf. Ohne
+Verbindung wird der Zugriff mit einem Hinweis auf das Setup abgebrochen.
 
 Bei Local CSV werden Feldanzahl und UTF-8-Kodierung aller sechs Tabellen vor der
 Übernahme der Zeilen geprüft. Das Fenster `Datenfehler` nennt bei falscher

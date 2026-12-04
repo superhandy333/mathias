@@ -11,7 +11,7 @@ Die folgenden Abschnitte beschreiben die grundlegenden Datenstrukturen, die im S
 |beschreibung|Erläuternder Text als Beschreibung zum Projektes (max. 254 Zeichen)||
 |x1/y1/zoom1 bis x8/y8/zoom8|Acht Lupenausschnitte. X/Y sind ganzzahlige CadForm-Viewpoints, Zoom ist eine Fließkommazahl. Standard je Platz: 0/0/1. Im C++-Modell `Projekt::ausschnitte` als Array mit acht Einträgen.||
 
-Persistenz, Migration und Bedienung sind in [LUPENAUSSCHNITTE.md](../LUPENAUSSCHNITTE.md)
+Persistenz, Migration und Bedienung sind in [LUPENAUSSCHNITTE.md](LUPENAUSSCHNITTE.md)
 beschrieben. Ausschnitte werden in allen vier Datenquellen dauerhaft unterstützt.
 
 ## Elementtypen

@@ -61,11 +61,23 @@ Durch den gemeinsamen Zähler kann eine Weiche gleichzeitig durch mehrere Fahrst
 
 Jeder Zählerstand größer als `0` bedeutet, dass die Weiche verschlossen ist. Der Verschluss bezieht sich auf die aktuelle Lage der Weiche. Solange der Verschlusszähler größer als `0` ist, darf die Weiche nicht in eine andere Lage umgestellt werden.
 
+## Verschluss- und Umstellmelder
+
+Der bisherige Verschlussmelder (`verschluss`) dient bei eingeschaltetem Motor
+(`Is_Motorlauf()`) zusätzlich als Umstellmelder. Er blinkt mit 250 ms an und
+250 ms aus, synchron zum Umlaufmelder. Dies gilt unabhängig vom Verschlusszähler,
+von der Umstellsperre und von der aktuellen Endlage. Die vorhandene Farbgebung
+bleibt erhalten. Der Umstellvorgang hat Vorrang vor der regulären Sichtbarkeit.
+
+Sobald der Motor ausgeschaltet ist, zeigt der Melder wieder Ruhelicht bei
+Verschlusszähler > 0 oder aktiver Umstellsperre; andernfalls ist er ausgeblendet.
+Beide Melder werden durch den bestehenden 125-ms-Anzeigetimer aktualisiert.
+
 ## Umlaufmelder
 
 Der Umlaufmelder einer Weiche ist der kleine rote Punkt im freien Bereich neben den Gleislinien. Er ist in `LupeWeiche` als `melder1` implementiert.
 
-Der Umlaufmelder soll im sichtbaren Zustand entweder Ruhelicht zeigen oder schnell rot blinken. Das schnelle Blinken verwendet 250 ms an und 250 ms aus (2 Hz). Ein separater Anzeigetimer aktualisiert ausschließlich diese Melder alle 125 ms; der bisherige Simulations- und Aktualisierungstakt der übrigen Melder bleibt erhalten.
+Der Umlaufmelder soll im sichtbaren Zustand entweder Ruhelicht zeigen oder schnell rot blinken. Das schnelle Blinken verwendet 250 ms an und 250 ms aus (2 Hz). Ein separater Anzeigetimer aktualisiert Umlauf- und Umstellmelder alle 125 ms; der bisherige Simulations- und Aktualisierungstakt der übrigen Melder bleibt erhalten.
 
 Sichtbar im Ruhelicht ist der Umlaufmelder, wenn die Weiche nicht in einer Endlage ist (stellung != -1 und stellung != 1) und der Motor nicht läuft (Motorlauf = None).
 

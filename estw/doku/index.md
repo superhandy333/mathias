@@ -2,21 +2,49 @@
 
 Die Dokumentation enthält die fachlichen Vorgaben für estw3 sowie die
 Beschreibungen der Bedienung, Fahrstraßenlogik und Datenhaltung.
+Unterstützte Datenquellen sind lokale CSV-Dateien, MariaDB und mrdb.
+
+## Überblick und Bedienung
 
 - [Fachlicher Überblick](estw.md)
-- [Bedienung der Lupe](lupeform.md), [Editmodus](editmodus.md) und
-  [Fahrstraßeneditor](fahrstrasseneditmodus.md)
-- [Allgemeine Fahrstraßenlogik](fahrstrasse.md),
-  [Rangierstraßen](rangierstrasse.md) und [Zugstraßen](zugstrasse.md)
-- [Signale](signale.md) und [Weichen](weiche.md)
-- [Datenstrukturen](datenstrukturen.md),
-  [Validierungsregeln](rules_isvalid_estwdata.md) und
-  [Lademechanismus](lademechanismus_daten.md)
+- [Hauptfenster](mainform.md)
+- [Bedienung der Lupe](lupeform.md)
+- [Position der Signal- und Blindzielnamen](lupeform.md#position-der-namensbeschriftungen)
+- [Lupenausschnitte je Projekt](LUPENAUSSCHNITTE.md)
+- [Datensatzdetails und Projektbearbeitung](DETAILBEARBEITUNG.md)
+- [Editmodus](editmodus.md)
+- [Fahrstraßeneditor](fahrstrasseneditmodus.md)
 
-## Lokale Vorschau
+## Fahrstraßen und Stellwerkselemente
 
-Im Projektverzeichnis `uv.cmd` starten und anschließend
-<http://127.0.0.1:8000/> im Browser öffnen. Änderungen an den
-Dokumentationsdateien werden automatisch neu geladen.
+- [Allgemeine Fahrstraßenlogik](fahrstrasse.md)
+- [Rangierstraßen](rangierstrasse.md)
+- [Zugstraßen](zugstrasse.md)
+- [Signale](signale.md)
+- [HL-Signalbilder](signalbilder-hl.md)
+- [Weichen](weiche.md)
+- [Verschluss- und Umstellmelder](weiche.md#verschluss-und-umstellmelder)
 
-Die Vorschau lässt sich im Terminal mit `Strg+C` beenden.
+## Daten und Anbindungen
+
+- [Datenstrukturen](datenstrukturen.md)
+- [Validierungsregeln](rules_isvalid_estwdata.md)
+- [Lademechanismus](lademechanismus_daten.md)
+- [mrdb als Datenquelle](MRDB.md)
+- [MariaDB-Verbindungen: Auswahl, Verwaltung und Detailfenster](MARIADB_VERBINDUNGEN.md)
+- [MQTT-Ausgabe an SignalPanel](MQTT.md)
+
+## Implementierungs- und Untersuchungsberichte
+
+Die Berichte beschreiben den jeweils angegebenen Prüfstand. Für die aktuellen
+fachlichen Vorgaben gelten die oben verlinkten Spezifikationen.
+
+- [Rangierstraßen: Implementierung](RANGIERSTRASSEN_IMPLEMENTIERUNG.md)
+- [Zugstraßen: erster Untersuchungsbericht](zugstrasse_bericht.md)
+- [Zugstraßen: Machbarkeitsanalyse](zugstrasse_bericht2.md)
+- [Mehrere MariaDB-Verbindungen: Analyse](MARIADB_VERBINDUNGEN_ANALYSE.md)
+- [Übernahme von Xrail-Projekten: Analyse](XRAIL_IMPORT_ANALYSE.md)
+
+## Entwicklungsaufträge
+
+- [Sammlung bisheriger Prompts](prompts.md)

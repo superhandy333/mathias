@@ -11,7 +11,7 @@ Kennzeichnung im Text:
 
 `estw3` bildet ein **Elektronisches Stellwerk (ESTW)** ab, also die Steuerung und Sicherung von Gleisanlagen (Fahrstraßen, Weichen, Signale) einer Modell- bzw. Simulationsbahnanlage. Das Programm hat zwei fachliche Ebenen:
 
-1. **Verwaltungsebene (Stammdaten):** Projekte, Elemente, Elementtypen, Fahrstrassen, Fahrstrassenelementtypen und Fahrstrassenelemente werden als Stammdaten verwaltet, wahlweise aus lokalen CSV-Dateien, aus einer MariaDB-Datenbank, aus mrdb oder aus fest im Code hinterlegten Testdaten geladen (`generate_estw_data` in `aktionen.cpp`). Über das `MainForm` lassen sich diese Stammdaten in Listenformularen (`EstwListForm`, `ProjektListForm`) sichten.
+1. **Verwaltungsebene (Stammdaten):** Projekte, Elemente, Elementtypen, Fahrstrassen, Fahrstrassenelementtypen und Fahrstrassenelemente werden als Stammdaten verwaltet und wahlweise aus lokalen CSV-Dateien, aus einer MariaDB-Datenbank oder aus mrdb geladen (`generate_estw_data` in `aktionen.cpp`). Über das `MainForm` lassen sich diese Stammdaten in Listenformularen (`EstwListForm`, `ProjektListForm`) sichten.
 2. **Betriebsebene (Simulation/Bearbeitung):** Für ein einzelnes Projekt (`FullProjekt`) kann das `LupeForm` geöffnet werden. Es stellt die Elemente eines Bahnhofs grafisch auf einem Gitterraster dar (Lupenbild). Vorgesehen sind folgende Betriebsarten:
    - **Simulation:** Die eigentliche ESTW-Logik läuft (Belegung, Weichenstellung, Signalstellung, Fahrstraßenbildung, Flankenschutz usw.).
    - **Edit:** Elemente können hinzugefügt, verschoben, gedreht, gespiegelt, im Typ geändert oder gelöscht werden. Änderungen werden zunächst nur im Formular gehalten und erst bei Bestätigung persistiert (siehe Abschnitt 3.7).
@@ -37,7 +37,7 @@ Felder (`struct Projekt`, `structs.h`):
 - `Beschreibung` – optionaler erläuternder Text.
 - `ausschnitte` – acht dauerhaft gespeicherte Lupenausschnitte mit X/Y/Zoom;
   Persistenzfelder `x1/y1/zoom1` bis `x8/y8/zoom8`, Standard je Platz `0/0/1`.
-  Bedienung und Migration: [LUPENAUSSCHNITTE.md](../LUPENAUSSCHNITTE.md).
+  Bedienung und Migration: [LUPENAUSSCHNITTE.md](LUPENAUSSCHNITTE.md).
 
 Beziehungen: Ein Projekt besitzt 0..n `Element` und 0..n `Fahrstrasse`. Die Zusammenfassung aller zu einem Projekt gehörenden Daten erfolgt im abgeleiteten Typ `FullProjekt` (siehe 2.7).
 
@@ -175,15 +175,20 @@ Verwendungszweck: `EstwData` ist der zentrale In-Memory-Datenbestand, mit dem `M
 ### 2.8 ConfigData / DataSource
 
 `ConfigData` (`struct ConfigData final`, `structs.h`) beschreibt, woher die Stammdaten geladen werden:
-- `DataSource` – Enum mit den Werten `LocalCsv`, `MariaDB`, `Test` und `Mrdb`.
-- `Connection` (`ConnectionData`) – Zugangsdaten für MariaDB (Host, Port, Database, User, Password).
+- `DataSource` – Enum mit den Werten `LocalCsv = 0`, `MariaDB = 1` und `Mrdb = 3`.
+  Der frühere Wert `2` ist außer Betrieb; gespeicherte Konfigurationen mit diesem
+  Wert werden beim Laden auf lokale CSV-Dateien zurückgesetzt.
+- `mariaDb` (`MariaDbSettings`) – benannte MariaDB-Verbindungen mit stabiler ID,
+  Zugangsdaten (`ConnectionData`: Host, Port, Database, User, Password) und aktiver
+  Auswahl. Verwaltung, Migration und Persistenz stehen in
+  [MARIADB_VERBINDUNGEN.md](MARIADB_VERBINDUNGEN.md).
 - `LocalCsv` (`LocalCsvData`) – Pfad zu lokalen CSV-Dateien.
 - `mqtt` (`MqttSettings`) – rechnerbezogene MQTT-Bindung: alle IPv4-Adressen
   (Vorgabe), Loopback oder eine bestimmte lokale IPv4-Adresse. Unabhängig von
   Projekt und DataSource; Einzelheiten und spätere Empfangsanforderungen in
-  [MQTT.md](../MQTT.md).
+  [MQTT.md](MQTT.md).
 
-Fachliche Bedeutung: Steuert zur Laufzeit, ob Daten aus CSV-Dateien, aus MariaDB, aus mrdb oder aus fest hinterlegten Testdaten stammen (`generate_estw_data` in `aktionen.cpp`). Die Einstellung wird über das `ConfigForm` bearbeitet und im Key-Value-Store persistiert (`main.cpp`, [lademechanismus_daten.md](lademechanismus_daten.md)). Schreibender Zugriff im Editmodus ist für `DataSource::MariaDB` und `DataSource::Mrdb` möglich (`main.cpp`, `elementpersistence.h`); CSV- und Testdaten bleiben schreibgeschützt.
+Fachliche Bedeutung: Steuert zur Laufzeit, ob Daten aus CSV-Dateien, aus MariaDB oder aus mrdb stammen (`generate_estw_data` in `aktionen.cpp`). Die Einstellung wird über das `ConfigForm` bearbeitet und im Key-Value-Store persistiert (`main.cpp`, [lademechanismus_daten.md](lademechanismus_daten.md)). Schreibender Zugriff im Editmodus ist für `DataSource::MariaDB` und `DataSource::Mrdb` möglich (`main.cpp`, `elementpersistence.h`); CSV-Daten bleiben im Editmodus schreibgeschützt.
 
 ### 2.9 Laufzeitmodell: Estw, EstwElement und Fahrstraßen-Laufzeitobjekt (Fs)
 
@@ -223,7 +228,7 @@ Bei mehreren passenden Fahrstrassen genügt im Simulationsmodus eine angeschalte
 
 ### 3.2 Laden der Daten
 
-`generate_estw_data(ConfigData const &, ec_t &)` (`aktionen.cpp`) lädt, abhängig von `DataSource`, alle Stammdaten entweder aus CSV-Dateien, aus MariaDB oder erzeugt feste Testdaten, baut anschließend `FullProjekte` auf (`generate_fullprojekte`) und führt die Validierung (`isvalid_estwdata`) aus. Fehler und Hinweise beim Einlesen (z. B. leere Pflichtfelder, ungültige Zahlen-/Boolean-Werte) werden über den `ec_t`/`MessageCollector` gesammelt.
+`generate_estw_data(ConfigData const &, ec_t &)` (`aktionen.cpp`) lädt, abhängig von `DataSource`, alle Stammdaten aus CSV-Dateien, aus MariaDB oder aus mrdb, baut anschließend `FullProjekte` auf (`generate_fullprojekte`) und führt die Validierung (`isvalid_estwdata`) aus. Fehler und Hinweise beim Einlesen (z. B. leere Pflichtfelder, ungültige Zahlen-/Boolean-Werte) werden über den `ec_t`/`MessageCollector` gesammelt. Es gibt keine im Anwendungscode hinterlegten Beispieldatensätze mehr.
 
 ### 3.3 Validierung
 
