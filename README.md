@@ -16,4 +16,4 @@
 - [Entwicklung](develop.md)
 - [Bier-Weihnachtskalender](https://rentsch-online.net/bierkalender/)
 
-[Impressum](impressum.md)
+[Impressum & Datenschutz](impressum.md)

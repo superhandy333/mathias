@@ -18,8 +18,7 @@ Deutschland
 - Telefon: 05303-5083217
 - Mobil: 0171-7079931
 
-Hinweis: Diese Websiten verfolgen ausschließlich private und nicht-kommerzielle Zwecke.
-Keine journalistisch-redaktionellen Inhalte. Keine Werbung, keine Affiliate-Links.
+Hinweis: Diese Websiten verfolgen ausschließlich private und nicht-kommerzielle Zwecke. Keine Werbung, keine Affiliate-Links.
 
 Die Adresse `n-bahn-braunschweig.de` wird weitergeleitet zu [rentsch-online.net/nbahnbraunschweig](https://www.rentsch-online.net/nbahnbraunschweig). Beachten Sie hierbei bitte den Hinweis zum Setzen von Cookies durch Google im Abschnitt `Anfahrt` (Link zu Google Maps) und das dort aufgeführte Impressum.
 
