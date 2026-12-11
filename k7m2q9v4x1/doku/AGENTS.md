@@ -1,0 +1,146 @@
+# Projektanweisungen
+
+## Allgemeine Regeln
+
+Es gelten die allgemeinen Regeln für C++-Projekte, die in der Datei `/cpp/AGENTS.md` beschrieben sind. Beachte diese Datei. Du hast lesenden Zugriff auf diese Datei. Änderungen an dieser Datei sind nicht erlaubt.
+
+Folgende Dateien bzw. Verzeichnisse sind außerhalb des Workspaces, dürfen aber gelesen werden. Veränderung sind nur nach ausdrücklicher Genehmigung erlaubt:
+
+- `/cpp/tools/` (enthält Tools, die für die Entwicklung hilfreich sind)
+
+Nach einer Implementierung sind Builds und Laufzeittests durch den Agenten erlaubt und sollen passend zur Änderung durchgeführt werden. Tatsächlich ausgeführte Prüfungen und verbleibende manuelle Abnahmen sind getrennt zu dokumentieren. Frühere Buildverbote oder ausschließliche Benutzerzuweisungen in älteren Feature-Artefakten und historischen Berichten sind seit dem Benutzerauftrag vom 2026-12-07 überholt.
+
+Benutze für MessageBox-Ausgaben die Funktion `showMessage` aus der Klasse Win32Form, falls verfügbar. Ansonsten benutze die Funktion `MessageBox` aus der Windows-API.
+
+## Zusätzliche Dokumente
+
+Für das Projekt gelten zusätzliche Regeln und Vorgaben aus den hier aufgeführten Dateien:
+
+- .agents/mainform.md
+- .agents/lupeform.md
+- .agents/editmodus.md
+- .agents/fahrstrasseneditmodus.md
+- .agents/rangierstrasse.md
+- .agents/zugstrasse.md
+- .agents/fahrstrasse.md
+- .agents/estw.md
+- .agents/signale.md
+- .agents/weiche.md
+- .agents/rules_isvalid_estwdata.md
+- .agents/lademechanismus_daten.md
+- .agents/datenstrukturen.md
+- .agents/DETAILBEARBEITUNG.md
+- .agents/LUPENAUSSCHNITTE.md
+- .agents/MQTT.md
+- .agents/telegramme.md
+- .agents/MRDB.md
+- .agents/MARIADB_VERBINDUNGEN.md
+- .agents/signalbilder-hl.md
+
+Weitere Dokumente, Implementierungs- und Untersuchungsberichte (mit dem jeweils
+im Dokument angegebenen historischen Prüfstand):
+
+- .agents/RANGIERSTRASSEN_IMPLEMENTIERUNG.md
+- .agents/zugstrasse_bericht.md
+- .agents/zugstrasse_bericht2.md
+- .agents/MARIADB_VERBINDUNGEN_ANALYSE.md
+- .agents/XRAIL_IMPORT_ANALYSE.md
+
+Die Dokumentationsübersicht steht in [.agents/index.md](.agents/index.md).
+Die Sammlung bisheriger Entwicklungsaufträge steht in
+[.agents/prompts.md](.agents/prompts.md).
+
+Der Spec-Kit-Entwurf zur Ablösung des Telegrammformats umfasst
+[Spezifikation](specs/002-telegrammformat-abloesen/spec.md),
+[Implementierungsplan](specs/002-telegrammformat-abloesen/plan.md),
+[Aufgabenliste](specs/002-telegrammformat-abloesen/tasks.md),
+[technische Untersuchung](specs/002-telegrammformat-abloesen/research.md),
+[Datenmodell](specs/002-telegrammformat-abloesen/data-model.md),
+[MQTT-Schnittstellenvertrag](specs/002-telegrammformat-abloesen/contracts/mqtt-signaltelegramme.md),
+[Prüfanleitung](specs/002-telegrammformat-abloesen/quickstart.md) und
+[Qualitätscheckliste](specs/002-telegrammformat-abloesen/checklists/requirements.md).
+Diese Feature-Artefakte konkretisieren die Umsetzung; maßgebliche fachliche
+Originalquelle bleibt `.agents/telegramme.md`.
+
+Das nachfolgende Feature für Elementmarkierungen per MQTT ist in
+[Spezifikation 003](specs/003-element-markierungen/spec.md) und der zugehörigen
+[Qualitätscheckliste](specs/003-element-markierungen/checklists/requirements.md)
+beschrieben. Es konkretisiert Action 1 als Kommando und Action 2 als Meldung;
+die fachlichen Entscheidungen sind in der Spezifikation festgehalten.
+
+Zum Entwurf von Feature 003 gehören außerdem
+[Implementierungsplan](specs/003-element-markierungen/plan.md),
+[technische Untersuchung](specs/003-element-markierungen/research.md),
+[Datenmodell](specs/003-element-markierungen/data-model.md),
+[MQTT-Vertrag](specs/003-element-markierungen/contracts/mqtt-markierungen.md) und
+[Prüfanleitung](specs/003-element-markierungen/quickstart.md).
+
+Das Feature zur Meldung tatsächlicher Weichenstellungsänderungen mit Action 6
+ist in [Spezifikation 004](specs/004-weichenstellung-melden/spec.md) und der
+[Qualitätscheckliste](specs/004-weichenstellung-melden/checklists/requirements.md)
+beschrieben. Fachliche Originalquellen bleiben `.agents/weiche.md` und
+`.agents/telegramme.md`.
+
+Zum Entwurf von Feature 004 gehören der
+[Implementierungsplan](specs/004-weichenstellung-melden/plan.md), die
+[Aufgabenliste](specs/004-weichenstellung-melden/tasks.md), die
+[Entwurfsentscheidungen](specs/004-weichenstellung-melden/research.md), das
+[Datenmodell](specs/004-weichenstellung-melden/data-model.md), der
+[MQTT-Vertrag](specs/004-weichenstellung-melden/contracts/mqtt-weichenstellung.md)
+und die [Prüfanleitung](specs/004-weichenstellung-melden/quickstart.md).
+
+Der Entwurf von Feature 004 legt einen von LupeForm und MQTT-Tests gemeinsam
+verwendeten projektinternen Versandadapter fest; die Fehlerbehandlung wird an
+derselben Implementierung geprüft. Das Feature-Verzeichnis ist unabhängig vom
+tatsächlichen Git-Branch `master`.
+
+Stand 2026-12-07: Feature 004 ist im Code und in den Regressionen ergänzt.
+Der [Prüfstand](specs/004-weichenstellung-melden/quickstart.md#implementierungs--und-prüfstand-2026-12-07)
+dokumentiert den erfolgreichen Agenten-Build und vier bestandene automatisierte Laufzeittests. T019 ist erledigt; T020 bleibt als manuelle UI-Abnahme offen.
+
+## Einbindung der Bestandsspezifikationen in Spec Kit
+
+Die fachlichen Originaldokumente unter `.agents/` bleiben bei der Einbindung in
+Spec Kit unverändert. Sie werden referenziert und weder verschoben noch durch
+Kopien in `specs/` ersetzt. Einstieg und fachlicher Dokumentationskatalog ist
+[.agents/index.md](.agents/index.md); die oben aufgeführten Spezifikationen
+bleiben die verbindlichen Quellen für das bestehende Verhalten.
+
+Für die Spec-Kit-Arbeit gelten folgende Regeln:
+
+- Vor Spezifikation, Klärung, Planung, Aufgabenableitung, Analyse, Implementierung
+  und Konvergenzprüfung die für das Feature relevanten Originaldokumente lesen.
+  Die Auswahl beginnt beim Dokumentationskatalog und umfasst auch betroffene
+  Querschnittsthemen wie Datenstrukturen, Validierung und Laden.
+- In jeder neuen `specs/<feature>/spec.md` die verwendeten Dokumente mit Links auf
+  konkrete Abschnitte, ihrem Quellenstatus und den betroffenen Anforderungen
+  angeben. Relative Links müssen vom erzeugten Feature-Verzeichnis aus stimmen;
+  bei `specs/<feature>/` beispielsweise `../../.agents/fahrstrasse.md`.
+- Bestehende Regeln, die erhalten bleiben müssen, mit Kennungen `BEST-001` usw.
+  und prüfbaren Akzeptanzkriterien festhalten. Neue oder geänderte Anforderungen
+  separat als Feature-Anforderungen beschreiben. Beabsichtigte Abweichungen vom
+  Bestand mit Quelle, Begründung und Bezug zum Benutzerauftrag ausweisen.
+- Die Implementierungs- und Untersuchungsberichte oben beschreiben historische
+  Prüfstände. Sie sind Kontext, keine aktuellen Sollvorgaben. Auch die
+  Prompt-Sammlung ist keine eigenständige aktuelle Spezifikation. Widersprüche
+  zwischen Quellen oder zum Code ausdrücklich dokumentieren und fachlich
+  ungeklärte Entscheidungen klären; nicht stillschweigend den Code oder einen
+  historischen Bericht zur Sollvorgabe erklären.
+- `plan.md` muss die Quellen und Bestandserhaltungsregeln berücksichtigen;
+  `tasks.md` muss die betroffenen Feature-Anforderungen und `BEST-*`-Regeln auf
+  Umsetzung beziehungsweise Verifikation zurückführen. Bereits implementiertes
+  Bestandsverhalten wird nicht allein durch seine Referenzierung zur neuen
+  Implementierungsaufgabe. Nach der Implementierung passende Builds und Laufzeittests durchführen und deren Ergebnisse dokumentieren.
+
+Die lokalen Vorlagen für diese Einbindung liegen in den von Spec Kit bevorzugten
+Projekt-Overrides. Übersicht der angepassten Vorlagen:
+
+- [Feature-Spezifikation](.specify/templates/overrides/spec-template.md)
+- [Implementierungsplanung](.specify/templates/overrides/plan-template.md)
+- [Aufgabenplanung](.specify/templates/overrides/tasks-template.md)
+
+Die Standardvorlagen unter `.specify/templates/` und die installierten Skills
+bleiben unverändert. Bei einem Spec-Kit-Upgrade die Projekt-Overrides mit den
+neuen Standardvorlagen abgleichen.
+
+Wenn du zusätzliche Beschreibungsdokumente für die inhaltliche Spezifikation des Projekts erstellst, liste sie hier auf und füge sie in sie in /.agents/ ein. Verfahre ebenso, wenn die Untersuchsungsberichte als md-Datei erstellst. Bei neuen, geänderten oder gelöschten Dokumenten aktualisiere diese Liste entsprechend. Erstelle bzw. aktualisiere zu diesem Zeitpunkten auch eine Übersicht über die vorhandenen Dokumente als Startseite, wo alle Dokumente verlinkt sind.
