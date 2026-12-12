@@ -88,3 +88,47 @@ fachliche Quelle bleibt [telegramme.md](telegramme.md).
 Maßgebliche Originalquellen sind [Weichen](weiche.md#stellung) und
 [Telegramme](telegramme.md#aktionen); die neue Spezifikation konkretisiert den
 Änderungsversand und seine Grenzen.
+
+## Spec-Kit-Feature: Weichenkommando K2 und Meldung M101
+
+- [Spezifikation für K2-Umstellparameter, anonyme Empfangsfreigabe und M101](../specs/005-weichen-k2-empfangen/spec.md)
+- [Implementierungsplan für K2 und M101](../specs/005-weichen-k2-empfangen/plan.md)
+- [Aufgabenliste mit Story- und BEST-Zuordnung](../specs/005-weichen-k2-empfangen/tasks.md)
+- [Technische Untersuchung und Entwurfsentscheidungen](../specs/005-weichen-k2-empfangen/research.md)
+- [Datenmodell und Zustandsübergänge](../specs/005-weichen-k2-empfangen/data-model.md)
+- [MQTT-Vertrag für K2 und M101](../specs/005-weichen-k2-empfangen/contracts/mqtt-weichenkommandos.md)
+- [Prüfanleitung und nachzutragender Prüfstand](../specs/005-weichen-k2-empfangen/quickstart.md)
+- [Qualitätscheckliste der Spezifikation](../specs/005-weichen-k2-empfangen/checklists/requirements.md)
+
+## Spec-Kit-Feature: K3/K4 und Meldung M102
+
+- [Spezifikation für K3/AUFF, K4/AWU und M102](../specs/006-weichen-k3-auffahren/spec.md)
+- [Implementierungsplan](../specs/006-weichen-k3-auffahren/plan.md)
+- [Aufgabenliste mit Story- und BEST-Zuordnung](../specs/006-weichen-k3-auffahren/tasks.md)
+- [Technische Untersuchung](../specs/006-weichen-k3-auffahren/research.md)
+- [Datenmodell](../specs/006-weichen-k3-auffahren/data-model.md)
+- [MQTT-Vertrag](../specs/006-weichen-k3-auffahren/contracts/mqtt-k3-k4-m102.md)
+- [Prüfanleitung](../specs/006-weichen-k3-auffahren/quickstart.md)
+- [Qualitätscheckliste](../specs/006-weichen-k3-auffahren/checklists/requirements.md)
+
+## Spec-Kit-Feature: K5/WUE/WUS, AWU und Meldung M105
+
+- [Spezifikation für gerichtete Sperrziele und AWU-Sicherheitsbedingungen](../specs/007-umstellsperre-awu/spec.md)
+- [Implementierungsplan](../specs/007-umstellsperre-awu/plan.md)
+- [Aufgabenliste mit Story- und BEST-Zuordnung](../specs/007-umstellsperre-awu/tasks.md)
+- [Technische Untersuchung](../specs/007-umstellsperre-awu/research.md)
+- [Datenmodell](../specs/007-umstellsperre-awu/data-model.md)
+- [MQTT-Vertrag für K5 und M105](../specs/007-umstellsperre-awu/contracts/mqtt-k5-m105.md)
+- [Prüfanleitung mit automatisiertem Prüfstand und offener manueller Abnahme](../specs/007-umstellsperre-awu/quickstart.md)
+- [Qualitätscheckliste](../specs/007-umstellsperre-awu/checklists/requirements.md)
+
+## Spec-Kit-Feature: WUE im Weichen-Kontextmenü
+
+- [Spezifikation für WUE unter WUS und exakte lokale Abweisungen](../specs/008-wue-kontextmenue/spec.md)
+- [Implementierungsplan](../specs/008-wue-kontextmenue/plan.md)
+- [Aufgabenliste](../specs/008-wue-kontextmenue/tasks.md)
+- [Technische Untersuchung](../specs/008-wue-kontextmenue/research.md)
+- [Datenmodell](../specs/008-wue-kontextmenue/data-model.md)
+- [Menüvertrag für WUE/WUS](../specs/008-wue-kontextmenue/contracts/wue-wus-menu.md)
+- [Prüfanleitung](../specs/008-wue-kontextmenue/quickstart.md)
+- [Qualitätscheckliste](../specs/008-wue-kontextmenue/checklists/requirements.md)

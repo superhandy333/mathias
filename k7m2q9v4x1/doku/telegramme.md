@@ -75,8 +75,8 @@ estw3 empfängt Kommandos (K) von der Peripherie.
 | K | 0 | GetStatus |  | Aktuellen Status anfordern | alle |
 | K | 1 | Markierung | 0: Markierung entfernen<br>1: Markierung setzen |  | Signale, Blindziel |
 | K | 2 | Weiche umstellen | -1 WUL: nach links umstellen<br>0 WU: umstellen<br>1 WUR: nach rechts umstellen |  | Weiche |
-| K | 3 | AUFF |  | Weiche auffahren | Weiche |
-| K | 4 | Aufgefahrene Weiche umstellen |  |  | Weiche |
+| K | 3 | Weiche auffahren |  | AUFF | Weiche |
+| K | 4 | Aufgefahrene Weiche umstellen |  | AWU | Weiche |
 | K | 5 | Umstellsperre sperren/entsperren | 0 WUE: Weiche zum Umstellen entsperren<br>1 WUS: Weiche gegen Umstellen sperren |  | Weiche |
 | K | 6 | Befahrbarkeitssperre sperren/entsperren | 0 BEFE: entsperren<br>1 BEFS: setzen |  | alle |
 | K | 7 | Signalsperre sperren/entsperren | 0 SE: Signal entsperren<br>1 SS: Signal sperren |  | Signal |

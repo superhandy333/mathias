@@ -98,6 +98,50 @@ Stand 2026-12-07: Feature 004 ist im Code und in den Regressionen ergänzt.
 Der [Prüfstand](specs/004-weichenstellung-melden/quickstart.md#implementierungs--und-prüfstand-2026-12-07)
 dokumentiert den erfolgreichen Agenten-Build und vier bestandene automatisierte Laufzeittests. T019 ist erledigt; T020 bleibt als manuelle UI-Abnahme offen.
 
+Das Feature für den Empfang von Weichenkommandos K2 und die Meldung der
+tatsächlichen Stellung als M101 ist in
+[Spezifikation 005](specs/005-weichen-k2-empfangen/spec.md) beschrieben. Dazu
+gehören [Implementierungsplan](specs/005-weichen-k2-empfangen/plan.md),
+[Aufgabenliste](specs/005-weichen-k2-empfangen/tasks.md),
+[technische Untersuchung](specs/005-weichen-k2-empfangen/research.md),
+[Datenmodell](specs/005-weichen-k2-empfangen/data-model.md),
+[MQTT-Vertrag](specs/005-weichen-k2-empfangen/contracts/mqtt-weichenkommandos.md)
+und [Prüfanleitung](specs/005-weichen-k2-empfangen/quickstart.md). M101 ersetzt
+den früheren Action-6-Entwurf für Weichenstellungsmeldungen; Fachquellen bleiben
+`.agents/weiche.md` und `.agents/telegramme.md`.
+
+Das Feature für K3/AUFF, K4/AWU und die Meldung des Auffahrzustands als M102 ist
+in [Spezifikation 006](specs/006-weichen-k3-auffahren/spec.md) beschrieben. Dazu
+gehören [Implementierungsplan](specs/006-weichen-k3-auffahren/plan.md),
+[Aufgabenliste](specs/006-weichen-k3-auffahren/tasks.md),
+[technische Untersuchung](specs/006-weichen-k3-auffahren/research.md),
+[Datenmodell](specs/006-weichen-k3-auffahren/data-model.md),
+[MQTT-Vertrag](specs/006-weichen-k3-auffahren/contracts/mqtt-k3-k4-m102.md)
+und [Prüfanleitung](specs/006-weichen-k3-auffahren/quickstart.md).
+M102 meldet ausschließlich tatsächliche Änderungen des Auffahrzustands.
+
+Das Feature für gerichtetes K5/WUE/WUS, AWU-Sicherheitsbedingungen und die
+Meldung des Umstellsperrzustands als M105 ist in
+[Spezifikation 007](specs/007-umstellsperre-awu/spec.md) beschrieben. Dazu
+gehören [Implementierungsplan](specs/007-umstellsperre-awu/plan.md),
+[Aufgabenliste](specs/007-umstellsperre-awu/tasks.md),
+[technische Untersuchung](specs/007-umstellsperre-awu/research.md),
+[Datenmodell](specs/007-umstellsperre-awu/data-model.md),
+[MQTT-Vertrag](specs/007-umstellsperre-awu/contracts/mqtt-k5-m105.md) und
+[Prüfanleitung](specs/007-umstellsperre-awu/quickstart.md). M105 meldet
+ausschließlich tatsächliche Änderungen der Umstellsperre; AWU führt nach
+WUE in die Endlage rechts.
+
+Das Feature für den lokalen Weichenbefehl WUE im Kontextmenü ist in
+[Spezifikation 008](specs/008-wue-kontextmenue/spec.md) beschrieben. Dazu
+gehören [Implementierungsplan](specs/008-wue-kontextmenue/plan.md),
+[Aufgabenliste](specs/008-wue-kontextmenue/tasks.md),
+[technische Untersuchung](specs/008-wue-kontextmenue/research.md),
+[Datenmodell](specs/008-wue-kontextmenue/data-model.md),
+[Menüvertrag](specs/008-wue-kontextmenue/contracts/wue-wus-menu.md) und
+[Prüfanleitung](specs/008-wue-kontextmenue/quickstart.md). WUE steht unter WUS;
+lokale WUE/WUS-Abweisungen verwenden den jeweiligen exakten Elementtext.
+
 ## Einbindung der Bestandsspezifikationen in Spec Kit
 
 Die fachlichen Originaldokumente unter `.agents/` bleiben bei der Einbindung in
