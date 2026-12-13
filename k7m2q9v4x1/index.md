@@ -26,6 +26,7 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 [Mehrere MariaDB-Verbindungen: Anforderungs- und Erweiterungsanalyse](doku/MARIADB_VERBINDUNGEN_ANALYSE.md)  
 [MQTT-Ausgabe an SignalPanel](doku/MQTT.md)  
 [mrdb als Datenquelle](doku/MRDB.md)  
+[Überblick ESTW](doku/overview.md)  
 [Prompts für KI-Entwicklung estw3](doku/prompts.md)  
 [Rangierstrasse](doku/rangierstrasse.md)  
 [Rangierstraßen im Simulationsmodus](doku/RANGIERSTRASSEN_IMPLEMENTIERUNG.md)  
@@ -98,6 +99,22 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 [Research: WUE im Weichen-Kontextmenü](doku/specs__008-wue-kontextmenue__research.md)  
 [Feature Specification: WUE im Weichen-Kontextmenü](doku/specs__008-wue-kontextmenue__spec.md)  
 [Tasks: WUE im Weichen-Kontextmenü](doku/specs__008-wue-kontextmenue__tasks.md)  
+[Specification Quality Checklist: Verbleibende Telegrammaktionen umsetzen](doku/specs__009-restliche-telegrammaktionen__checklists__requirements.md)  
+[MQTT Contract: K6–K8, K13 und verbleibende Meldungen](doku/specs__009-restliche-telegrammaktionen__contracts__mqtt-restliche-aktionen.md)  
+[Data Model: Verbleibende Telegrammaktionen](doku/specs__009-restliche-telegrammaktionen__data-model.md)  
+[Implementation Plan: Verbleibende Telegrammaktionen umsetzen](doku/specs__009-restliche-telegrammaktionen__plan.md)  
+[Quickstart: Verbleibende Telegrammaktionen prüfen](doku/specs__009-restliche-telegrammaktionen__quickstart.md)  
+[Phase 0 Research: Verbleibende Telegrammaktionen](doku/specs__009-restliche-telegrammaktionen__research.md)  
+[Feature Specification: Verbleibende Telegrammaktionen umsetzen](doku/specs__009-restliche-telegrammaktionen__spec.md)  
+[Tasks: Verbleibende Telegrammaktionen umsetzen](doku/specs__009-restliche-telegrammaktionen__tasks.md)  
+[Specification Quality Checklist: MQTT-Kommandos fachlich ablehnen](doku/specs__010-mqtt-fachablehnung__checklists__requirements.md)  
+[MQTT-Vertrag: M999 bei unbekannter Element-ID](doku/specs__010-mqtt-fachablehnung__contracts__mqtt-m999.md)  
+[Data Model: Fachliche MQTT-Ablehnung](doku/specs__010-mqtt-fachablehnung__data-model.md)  
+[Implementation Plan: MQTT-Kommandos fachlich ablehnen](doku/specs__010-mqtt-fachablehnung__plan.md)  
+[Quickstart: MQTT-Ablehnungen prüfen](doku/specs__010-mqtt-fachablehnung__quickstart.md)  
+[Research: MQTT-Kommandos fachlich ablehnen](doku/specs__010-mqtt-fachablehnung__research.md)  
+[Feature Specification: MQTT-Kommandos fachlich ablehnen](doku/specs__010-mqtt-fachablehnung__spec.md)  
+[Tasks: MQTT-Kommandos fachlich ablehnen](doku/specs__010-mqtt-fachablehnung__tasks.md)  
 [Telegramme für den MQTT-Datenaustausch](doku/telegramme.md)  
 [Abdeckung der Datenvalidierung](doku/tests__VALIDIERUNG.md)  
 [Weiche – fachliche Zustände und Verschluss](doku/weiche.md)  
@@ -113,5 +130,5 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 
 ## Datum
 
-12\. Dezember 2026
+13\. Dezember 2026
 

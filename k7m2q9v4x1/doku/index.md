@@ -4,6 +4,21 @@ Die Dokumentation enthält die fachlichen Vorgaben für estw3 sowie die
 Beschreibungen der Bedienung, Fahrstraßenlogik und Datenhaltung.
 Unterstützte Datenquellen sind lokale CSV-Dateien, MariaDB und mrdb.
 
+## Spec-Kit-Feature: MQTT-Kommandos fachlich ablehnen
+
+- [Spezifikation: PUBACK und M999 bei unbekannter Element-ID](../specs/010-mqtt-fachablehnung/spec.md)
+- [Implementierungsplan und Constitution-Prüfung](../specs/010-mqtt-fachablehnung/plan.md)
+- [Aufgabenliste mit Story-Abhängigkeiten und Anforderungszuordnung](../specs/010-mqtt-fachablehnung/tasks.md)
+- [Technische Untersuchung und Entwurfsentscheidungen](../specs/010-mqtt-fachablehnung/research.md)
+- [Datenmodell, Queue und Sitzungsgrenzen](../specs/010-mqtt-fachablehnung/data-model.md)
+- [MQTT-Vertrag für M999](../specs/010-mqtt-fachablehnung/contracts/mqtt-m999.md)
+- [Prüfanleitung, erfolgreicher separater Build und zwei bestandene CTests; externe Abnahme offen](../specs/010-mqtt-fachablehnung/quickstart.md)
+- [Qualitätscheckliste der Spezifikation](../specs/010-mqtt-fachablehnung/checklists/requirements.md)
+
+Stand 2026-12-13: Feature 010 ist implementiert und automatisiert geprüft.
+Die Originalquellen bleiben unverändert; M999 ergänzt sie gemäß der geklärten
+Feature-Spezifikation. Die externe Panel-/UI-Abnahme bleibt offen.
+
 ## Überblick und Bedienung
 
 - [Fachlicher Überblick](estw.md)

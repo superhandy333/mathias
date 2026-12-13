@@ -144,6 +144,23 @@ lokale WUE/WUS-Abweisungen verwenden den jeweiligen exakten Elementtext.
 
 ## Einbindung der Bestandsspezifikationen in Spec Kit
 
+Das Feature zur transportseitigen Annahme formal gültiger Kommandos mit
+unbekannter Element-ID und separater fachlicher Antwort M999 ist in
+[Spezifikation 010](specs/010-mqtt-fachablehnung/spec.md) beschrieben. Dazu gehören
+[Implementierungsplan](specs/010-mqtt-fachablehnung/plan.md),
+[Aufgabenliste](specs/010-mqtt-fachablehnung/tasks.md),
+[technische Untersuchung](specs/010-mqtt-fachablehnung/research.md),
+[Datenmodell](specs/010-mqtt-fachablehnung/data-model.md),
+[MQTT-Vertrag für M999](specs/010-mqtt-fachablehnung/contracts/mqtt-m999.md),
+[Prüfanleitung](specs/010-mqtt-fachablehnung/quickstart.md) und
+[Qualitätscheckliste](specs/010-mqtt-fachablehnung/checklists/requirements.md).
+M999 ist eine nicht retained gespeicherte Ereignismeldung mit `value=1` und
+`command_action`. Stand 2026-12-13: Feature 010 ist implementiert. Der vollständige
+Agenten-Build in `build/feature010` sowie die CTests `mqtt` und `mqtt_markierung`
+sind bestanden; die externe Panel-/UI-Abnahme bleibt offen. Der separate Buildpfad
+vermeidet die vom laufenden Programm belegte `build/estw3.exe`; Einzelheiten stehen
+im [Prüfstand](specs/010-mqtt-fachablehnung/quickstart.md#abschließender-prüfstand-2026-12-13).
+
 Die fachlichen Originaldokumente unter `.agents/` bleiben bei der Einbindung in
 Spec Kit unverändert. Sie werden referenziert und weder verschoben noch durch
 Kopien in `specs/` ersetzt. Einstieg und fachlicher Dokumentationskatalog ist
