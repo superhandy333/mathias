@@ -115,6 +115,14 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 [Research: MQTT-Kommandos fachlich ablehnen](doku/specs__010-mqtt-fachablehnung__research.md)  
 [Feature Specification: MQTT-Kommandos fachlich ablehnen](doku/specs__010-mqtt-fachablehnung__spec.md)  
 [Tasks: MQTT-Kommandos fachlich ablehnen](doku/specs__010-mqtt-fachablehnung__tasks.md)  
+[Specification Quality Checklist: K10/M112 – Besetzt](doku/specs__011-besetzt-k10-m112__checklists__requirements.md)  
+[MQTT-Vertrag: K10 „Besetzt“ und M112 „Besetzt“](doku/specs__011-besetzt-k10-m112__contracts__mqtt-k10-m112.md)  
+[Datenmodell: K10/M112 – Belegungszustand](doku/specs__011-besetzt-k10-m112__data-model.md)  
+[Implementation Plan: Belegungszustand mit K10/M112](doku/specs__011-besetzt-k10-m112__plan.md)  
+[Quickstart: K10/M112 prüfen](doku/specs__011-besetzt-k10-m112__quickstart.md)  
+[Research: K10/M112 – Belegungsänderungen](doku/specs__011-besetzt-k10-m112__research.md)  
+[Feature Specification: Belegungszustand mit K10 setzen und M112 melden](doku/specs__011-besetzt-k10-m112__spec.md)  
+[Tasks: Belegungszustand mit K10/M112](doku/specs__011-besetzt-k10-m112__tasks.md)  
 [Telegramme für den MQTT-Datenaustausch](doku/telegramme.md)  
 [Abdeckung der Datenvalidierung](doku/tests__VALIDIERUNG.md)  
 [Weiche – fachliche Zustände und Verschluss](doku/weiche.md)  
@@ -130,5 +138,5 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 
 ## Datum
 
-13\. Dezember 2026
+15\. Dezember 2026
 

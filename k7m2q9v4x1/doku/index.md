@@ -4,6 +4,23 @@ Die Dokumentation enthält die fachlichen Vorgaben für estw3 sowie die
 Beschreibungen der Bedienung, Fahrstraßenlogik und Datenhaltung.
 Unterstützte Datenquellen sind lokale CSV-Dateien, MariaDB und mrdb.
 
+## Spec-Kit-Feature: Belegungszustand K10/M112
+
+- [Spezifikation: Belegung aller Elemente setzen und tatsächliche Änderungen melden](../specs/011-besetzt-k10-m112/spec.md)
+- [Implementierungsplan und Constitution-Prüfung](../specs/011-besetzt-k10-m112/plan.md)
+- [Aufgabenliste mit Story-Abhängigkeiten und Anforderungszuordnung](../specs/011-besetzt-k10-m112/tasks.md)
+- [Technische Untersuchung der Belegungs- und MQTT-Pfade](../specs/011-besetzt-k10-m112/research.md)
+- [Datenmodell und Zustandsübergänge](../specs/011-besetzt-k10-m112/data-model.md)
+- [MQTT-Vertrag für K10/M112](../specs/011-besetzt-k10-m112/contracts/mqtt-k10-m112.md)
+- [Prüfanleitung mit bestandenem Build, sieben bestandenen CTests und offener manueller Abnahme](../specs/011-besetzt-k10-m112/quickstart.md)
+- [Qualitätscheckliste der Spezifikation](../specs/011-besetzt-k10-m112/checklists/requirements.md)
+- [Fachlicher Telegrammvertrag für K10 und M112](telegramme.md#belegungszustand-k10-und-m112)
+
+Stand 2026-12-14: K10 und M112 sind implementiert und automatisiert geprüft.
+M112 umfasst auch interne Frei-/Besetztänderungen, lokale Bedienung und Reset.
+Der separate Anwendungsbuild und sieben CTests sind bestanden. Die externe/UI-Abnahme
+bleibt offen; siehe [Prüfstand](../specs/011-besetzt-k10-m112/quickstart.md#abschließender-prüfstand-2026-12-14).
+
 ## Spec-Kit-Feature: MQTT-Kommandos fachlich ablehnen
 
 - [Spezifikation: PUBACK und M999 bei unbekannter Element-ID](../specs/010-mqtt-fachablehnung/spec.md)

@@ -144,6 +144,28 @@ lokale WUE/WUS-Abweisungen verwenden den jeweiligen exakten Elementtext.
 
 ## Einbindung der Bestandsspezifikationen in Spec Kit
 
+Das Feature für K10 „Besetzt“ und M112 „Besetzt“ für alle Elemente ist in
+[Spezifikation 011](specs/011-besetzt-k10-m112/spec.md) und der
+[Qualitätscheckliste](specs/011-besetzt-k10-m112/checklists/requirements.md)
+beschrieben. Fachliche Originalquelle ist
+[telegramme.md](.agents/telegramme.md#belegungszustand-k10-und-m112), die gemäß
+ausdrücklichem Benutzerauftrag vom 2026-12-14 um diese Actions ergänzt wurde.
+K10 setzt die Belegung im Simulationsmodus; M112 meldet tatsächliche Änderungen
+auch durch interne Frei-/Besetztmeldung, lokale Bedienung und Reset.
+Stand 2026-12-14: implementiert. Der separate Anwendungsbuild in `build/feature011`
+und sieben CTests sind bestanden; die externe/UI-Abnahme T028 bleibt offen.
+Einzelheiten stehen im [Prüfstand](specs/011-besetzt-k10-m112/quickstart.md#abschließender-prüfstand-2026-12-14).
+
+Zum Entwurf von Feature 011 gehören außerdem
+[Implementierungsplan](specs/011-besetzt-k10-m112/plan.md),
+[Aufgabenliste](specs/011-besetzt-k10-m112/tasks.md),
+[technische Untersuchung](specs/011-besetzt-k10-m112/research.md),
+[Datenmodell](specs/011-besetzt-k10-m112/data-model.md),
+[MQTT-Vertrag](specs/011-besetzt-k10-m112/contracts/mqtt-k10-m112.md) und
+[Prüfanleitung](specs/011-besetzt-k10-m112/quickstart.md).
+Der Entwurf verwendet einen gemeinsamen Belegungsänderungs-Callback und die
+bestehenden MQTT-Queues; der dokumentierte Build-/Laufzeitprüfstand gilt für die Umsetzung.
+
 Das Feature zur transportseitigen Annahme formal gültiger Kommandos mit
 unbekannter Element-ID und separater fachlicher Antwort M999 ist in
 [Spezifikation 010](specs/010-mqtt-fachablehnung/spec.md) beschrieben. Dazu gehören

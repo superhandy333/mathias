@@ -81,6 +81,7 @@ estw3 empfängt Kommandos (K) von der Peripherie.
 | K | 6 | Befahrbarkeitssperre sperren/entsperren | 0 BEFE: entsperren<br>1 BEFS: setzen |  | alle |
 | K | 7 | Signalsperre sperren/entsperren | 0 SE: Signal entsperren<br>1 SS: Signal sperren |  | Signal |
 | K | 8 | Ersatzsignal ein |  | Ersatzsignal ein | Signal |
+| K | 10 | Besetzt | 0: frei<br>1: besetzt | Belegungszustand im Simulationsmodus setzen | alle |
 | K | 13 | HAGT |  | Signal auf Halt stellen bzw. Ersatzsignal löschen | Signal |
 
 ### Meldungen
@@ -101,6 +102,48 @@ estw3 sendet Meldungen (M) an die Peripherie.
 | M | 109 | Wiederholungssperre | 0: Wiederholungssperre ist nicht gesetzt<br>1: Wiederholungssperre ist gesetzt |  | Signal |
 | M | 110 | Signalsperre | 0: Signal ist entsperrt<br>1: Signal ist gesperrt |  | Signal |
 | M | 111 | Ersatzsignal | 0: Ersatzsignal ist aus<br>1: Ersatzsignal ist ein |  | Signal |
+| M | 112 | Besetzt | 0: frei<br>1: besetzt | Tatsächliche Änderung des Belegungszustands melden | alle |
+
+## Belegungszustand: K10 und M112
+
+K10 „Besetzt“ setzt im Simulationsmodus den Belegungszustand des adressierten
+Elements: `value=0` bedeutet frei, `value=1` bedeutet besetzt. Das Kommando gilt
+für alle vorhandenen Elemente der aktiven Simulation, unabhängig vom Elementtyp.
+Der Wert ist ein gerichteter Zielzustand, keine Umschaltung. Andere Werte oder
+ein fehlender Parameter sind unzulässig.
+
+M112 „Besetzt“ meldet den tatsächlich geänderten Belegungszustand desselben
+Elements mit `value=0` für frei beziehungsweise `value=1` für besetzt. Jede
+tatsächliche Änderung erzeugt eine Änderungsmeldung, unabhängig davon, ob K10,
+eine lokale Bedienung, eine interne Frei-/Besetztmeldung oder Reset die Änderung
+ausgelöst hat. Wiederholtes Setzen desselben Zustands erzeugt keine zusätzliche
+Änderungsmeldung. Die bestehende Belegungs- und Fahrstraßenlogik verarbeitet den
+Zustand unverändert weiter.
+
+Kommandotopic ist `estw3/elemente/<id>/10`, Meldungstopic ist
+`estw3/elemente/<id>/112`. ID und Action in Topic und JSON-Nutzlast müssen
+übereinstimmen. Beispiel für Element 123:
+
+```json
+{"id":123,"action":10,"value":1}
+{"id":123,"action":112,"value":1}
+```
+
+Für K10 dürfen dieselben anonym verbundenen Clients wie bei den bestehenden
+freigegebenen Kommandos senden; die Empfangsfreigabe wird gezielt um K10
+erweitert. Retained Kommandos werden weder ausgeführt noch gespeichert. M112
+ist ausschließlich eine ausgehende Meldung. Ihr letzter gemeldeter Zustand
+bleibt je Element und Action innerhalb der Simulationssitzung retained
+gespeichert; eine periodische Wiederholung ist nicht vorgesehen.
+Ein formal gültiges K10 mit unbekannter Element-ID wird entsprechend
+[Feature 010](../specs/010-mqtt-fachablehnung/spec.md) transportseitig angenommen
+und separat mit M999 (`value=1`, `command_action=10`) fachlich abgewiesen.
+
+Die Erweiterung ist in [Feature 011](../specs/011-besetzt-k10-m112/spec.md)
+spezifiziert. Stand 2026-12-14: Die Erweiterung ist implementiert. Der separate
+Anwendungsbuild und sieben automatisierte Laufzeittests sind bestanden;
+die externe/UI-Abnahme bleibt offen. Einzelheiten stehen im
+[Prüfstand](../specs/011-besetzt-k10-m112/quickstart.md#abschließender-prüfstand-2026-12-14).
 
 ## Topics und gespeicherte Signalzustände
 
