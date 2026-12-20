@@ -36,7 +36,24 @@ Details stehen in [LUPENAUSSCHNITTE.md](LUPENAUSSCHNITTE.md).
 
 ### Fahrstraßenauswahl
 
-Mit der linken Maustaste können im Simulationsmodus ausschließlich **Signale** und **Blindziele** für eine Fahrstraße markiert werden. Die beiden markierten Elemente bilden gemeinsam die Start-/Zielkombination; ihre Auswahlreihenfolge ist ohne Bedeutung. Eines der Elemente muss als **Fahrstraßenstart** und das andere als **Fahrstraßenziel** derselben Fahrstraße projektiert sein. Die Auswahl enthält höchstens zwei Elemente.
+Mit der linken Maustaste können im Simulationsmodus ausschließlich **Signale** und **Blindziele** für eine Fahrstraße markiert werden. K1 und M100 beziehen sich auf genau dieselbe Fahrstraßenauswahlmarkierung. Die beiden markierten Elemente bilden gemeinsam die Start-/Zielkombination; ihre Auswahlreihenfolge ist ohne Bedeutung. Ein Signal kann Start oder Ziel sein, ein Blindziel nur Ziel. Die Auswahl enthält höchstens zwei Elemente.
+
+Die Fahrstraßenauswahlmarkierung wird optisch als ungefüllter Rechteckrahmen
+dargestellt. Beim Signal ist seine horizontale Ausdehnung eng auf das
+Signalsymbol mit kleinem beidseitigem Freiraum begrenzt; oben und unten erhält
+das Symbol deutlichere Luft. Die namenseitige senkrechte Rahmenlinie verläuft
+mit kleinem Abstand zwischen Signalfuß und Bezeichnungstext. Beim Blindziel
+umfasst der Rahmen eng das Dreieck mit kleinem Freiraum. Horizontal bleibt er
+auf Symbolbreite begrenzt, vertikal schließt er jeweils die Gleislinie mit ein.
+Beim Signal ist der Abstand der Gleislinie zur parallelen Rahmenlinie mindestens
+so groß wie der Abstand zwischen Signalfuß und namenseitiger Rahmenlinie. Der
+Rahmen wird über Gleislinie und Symbolen gezeichnet, damit seine Linien an
+Kreuzungen sichtbar bleiben. Er folgt Rotation, Spiegelung und Zoom. Seine
+vorläufige Farbe ist Magenta und fachlich noch nicht endgültig festgelegt.
+
+Diese Markierung ist getrennt von der allgemeinen Elementmarkierung. Kreis- und
+Rollendarstellungen im Edit- beziehungsweise Fahrstraßen-Editmodus bleiben
+unverändert; das Entfernen einer Markierungsart verändert die andere nicht.
 
 - Ein Klick auf ein bereits markiertes Element wählt es ab. Die relative Reihenfolge der verbleibenden Auswahl bleibt erhalten.
 - Ein Klick auf ein weiteres Signal oder Blindziel ergänzt eine Auswahl mit weniger als zwei Elementen.
@@ -49,7 +66,11 @@ Beim Verarbeiten werden unabhängig von der Markierungsreihenfolge die projektie
 
 Die Meldung enthält den von der zentralen Anforderungsprüfung gelieferten Grund. Bei einer elementbezogenen Ursache lautet sie beispielsweise `abgewiesen: S12 (ID 47) – Signalsperre eingelegt`. Auch bei mehreren verursachenden Elementen wird genau eines genannt: das erste in der Prüfreihenfolge. Allgemeine Ursachen werden ohne Element ausgegeben, beispielsweise `abgewiesen: Keine passende Fahrstraße` oder `abgewiesen: Fahrstraße bereits aktiv`. Die Oberfläche wertet die Zulassungsbedingungen hierfür nicht erneut aus; sie verwendet das zurückgegebene Ergebnis gemäß [fahrstrasse.md](fahrstrasse.md#diagnose-bei-abweisung).
 
-Bei genau einer passenden und annehmbaren Fahrstraße werden beide Markierungen entfernt und der Button deaktiviert. Anschließend startet die zentrale Fahrstraßenlogik die Anschaltung mit der einmaligen Zulassungsprüfung; es wird kein separater Anschaltungsablauf in der Bedienoberfläche geführt.
+Bei genau einer passenden und annehmbaren Fahrstraße werden beide
+Fahrstraßenauswahlmarkierungen entfernt, M100 meldet die tatsächlichen
+1→0-Übergänge und der Button wird deaktiviert. Anschließend startet die zentrale
+Fahrstraßenlogik die Anschaltung mit der einmaligen Zulassungsprüfung; es wird
+kein separater Anschaltungsablauf in der Bedienoberfläche geführt.
 
 ### Auflöseelemente
 
@@ -79,8 +100,11 @@ Das Menü soll folgende MenuItems haben:
 - Elementnamen (alle)
 - Gitter
 - Frame
+- Simulationsbefehle (nur im Simulationsmodus)
 
 **Elementname** zeigt ausschließlich die Namen von Signalen, Weichen und Blindzielen an. **Elementnamen (alle)** zeigt die Namen sämtlicher Elementtypen an und hat Vorrang vor der eingeschränkten Anzeige. Sind beide Punkte ausgeschaltet, werden keine Elementnamen angezeigt. Die Regel gilt auch für neu hinzugefügte oder im Editmodus ersetzte Elemente.
+
+**Simulationsbefehle** steht bei den übrigen Sichtoptionen vor dem Separator zum Werkzeugfenster. Der Standardwert ist ausgeschaltet. Ist die Option aktiviert, werden zusätzlich die im [Element-Kontextmenükatalog](kontextmenues.md#menükatalog) mit `SB` gekennzeichneten Einträge angezeigt. Ist sie deaktiviert, fehlen ausschließlich diese Einträge. Reguläre BB-Befehle und typbezogene Bestandsbedingungen bleiben unverändert. Die Änderung gilt beim jeweils nächsten Öffnen eines Kontextmenüs.
 
 ## Position der Namensbeschriftungen
 
@@ -115,4 +139,9 @@ die Auswahl per Mausklick verwendet weiterhin das Elementraster.
 Die View-Optionen aus Abschnitt `Menü Ansicht in LupeForm` sollen im Key-Value-Store pro Projekt gespeichert werden, so dass bei wiederholtem Öffnen des Projektes (Anzeigen des LupeForm) die View-Optionen wiederhergestellt werden. Die Mechanik des Key-Value-Store ist analog der Verwendung zu den configData zu bauen. Wenn die entsprechenden Key-Werte nicht existieren, sollen die View-Optionen auf Standardwerte gesetzt werden. Die View-Optionen sollen beim Beenden von LupeForm im Key-Value-Store gespeichert werden.
 
 Die eingeschränkte Option **Elementname** verwendet weiterhin den bestehenden Schlüssel `element_name_visible` (Standard: eingeschaltet). **Elementnamen (alle)** wird separat unter `all_element_names_visible` gespeichert (Standard: ausgeschaltet). Beide Schlüssel erhalten wie die übrigen View-Optionen das projektbezogene Präfix.
+
+Die Option **Simulationsbefehle** wird unter
+`estw3_lupe_project_<Projekt-ID>_simulation_commands_visible` gespeichert.
+Fehlt der Wert, gilt `false`. Der Wert wird beim Umschalten und beim Schließen
+des Simulationsfensters geschrieben und beim Öffnen desselben Projekts wiederhergestellt.
 

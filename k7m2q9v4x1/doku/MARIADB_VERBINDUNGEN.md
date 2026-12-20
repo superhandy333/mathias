@@ -16,7 +16,7 @@ Verbindung wird weiterhin in der Setup-Combobox bestimmt.
   mit `3306` vorbelegt. Erst **Speichern** fügt einen gültigen Eintrag hinzu.
   Eine bestehende aktive Verbindung bleibt ausgewählt. Der erste Eintrag einer
   leeren Liste wird automatisch aktiv.
-- Das Kontextmenü einer Zeile enthält **Bearbeiten** und **Löschen** und ist auch
+- Das Kontextmenü einer Zeile enthält ausschließlich **Bearbeiten** und ist auch
   per Kontextmenütaste beziehungsweise Shift+F10 erreichbar. Ein Doppelklick
   öffnet ebenfalls die Bearbeitung.
 - **Bearbeiten** lädt genau den Eintrag der angeklickten Zeile ins Detailfenster.
@@ -26,16 +26,14 @@ Verbindung wird weiterhin in der Setup-Combobox bestimmt.
   bei veränderten Feldern nach dem Verwerfen.
 - Namen dürfen nach Entfernen äußerer Leerzeichen nicht leer oder doppelt sein.
   Die bestehende groß-/kleinschreibungsabhängige Eindeutigkeit bleibt erhalten.
-  Host, Database und User dürfen beim Detail-Speichern nicht leer sein. Leere
-  Passwörter bleiben zulässig. Das Passwort wird unverändert übernommen.
+  Host, Database, User und Passwort dürfen beim Detail-Speichern nicht leer sein.
+  Das Passwort wird unverändert übernommen.
 - **Testen** verwendet alle fünf aktuell eingegebenen Zugangsdaten, ohne den
   Eintrag oder die aktive Auswahl zu speichern. Erfolg und Fehler werden mit
   verständlichen Meldungen angezeigt; Treiberfehler werden nicht ausgegeben.
   Der Test bestätigt den Verbindungsaufbau, nicht ESTW-Tabellen oder Schreibrechte.
-- **Löschen** fragt mit **Nein** als Standard nach Bestätigung. Löschen einer
-  anderen Verbindung erhält die aktive ID. Beim Löschen der aktiven Verbindung
-  wird der nächste verbleibende Eintrag, am Listenende der vorherige, aktiv.
-  Nach letzter Löschung bleiben Liste und Setup-Auswahl leer; Neu bleibt möglich.
+- Verbindungsprofile können nicht gelöscht werden. Es gibt weder einen
+  Löschmenüpunkt noch einen Löschbefehl an den zentralen Verbindungsbestand.
 - **OK** oder Schließen beendet die Verwaltung und aktualisiert die Setup-
   Combobox. Umbenennen erhält die stabile ID und damit die aktive Auswahl.
 - Erst **Speichern im Setup** übernimmt Liste, aktive Auswahl, DataSource,
@@ -44,8 +42,10 @@ Verbindung wird weiterhin in der Setup-Combobox bestimmt.
   Bestätigung auch die Verwaltungsänderungen. MariaDB ohne Verbindung bleibt
   speicherbar; ein Datenzugriff fordert dann zur Korrektur im Setup auf.
 
-Die bisherige Portprüfung von 1024 bis 49151 gilt im Detailfenster für Testen und
-Speichern sowie beim Setup-Abschluss für die aktive MariaDB-Verbindung.
+Zentrale Profile speichern Ports von 1 bis 65535. Die bisherige Portprüfung von
+1024 bis 49151 gilt für Testen und die aktive MariaDB-Verbindung. Andere formal
+gültige Ports bleiben sichtbar und bearbeitbar, blockieren aber ihre eigene aktive
+Nutzung bis zur Korrektur.
 Andere DataSources erzwingen keinen MariaDB-Port.
 MariaDB-Einträge und Auswahl bleiben bei einem Wechsel zu CSV oder mrdb erhalten.
 Der Verbindungstest bleibt freiwillig und Daten werden weiterhin verzögert geladen.
@@ -87,24 +87,47 @@ modalen Bearbeitungsabläufe sowie Konfliktprüfungen bleiben erhalten.
 
 ## Speicherung und Migration
 
-Der bestehende KVS-Pfad `d:/rentsch/database/` bleibt unverändert.
-Der neue Schlüssel **`estw3_config_v1`** enthält einen JSON-Gesamtsatz:
+Die dauerhafte Quelle für MariaDB-Verbindungsprofile ist die BigTable-Datenbank
+`Connections`. Pro Profil wird ein versioniertes Dokument unter seiner stabilen
+GUID gespeichert. estw3 ist die Verwaltungsoberfläche; abhängige Konsumenten
+lösen dasselbe Profil über ID und Dokumentformat auf. Die lokale Konfiguration
+enthält ausschließlich die aktive Profil-ID, keine lokale Vollkopie eines Profils
+und keine Zugangsdaten.
+
+Der Endpunkt wird über `ESTW_BIGTABLE_URL` und der Sicherheitsschlüssel über
+`ESTW_BIGTABLE_SECURITY_KEY` bereitgestellt. Der Schlüssel wird nicht lokal
+gespeichert. Zur Kommunikation werden ausschließlich Laden und
+Anlegen/Aktualisieren verwendet; ein Löschvorgang existiert nicht. Rohdaten,
+Passwörter und Sicherheitsschlüssel werden nicht ausgegeben.
+
+Die neue lokale Konfiguration unter `estw3_config_v2` enthält DataSource, CSV,
+MQTT, aktive Profil-ID und Migrationsstatus. Der bisherige Schlüssel
+`estw3_config_v1` sowie die alten Einzelschlüssel bleiben bis zur bestätigten
+Übernahme lesbar. Beim Öffnen der Verbindungsverwaltung wird eine Vorschau mit
+Namen und Konflikten angezeigt. Ohne Bestätigung erfolgt kein Upload. Nach
+erfolgreichem zentralen Rücklesen und lokal gespeichertem Abschlussmarker werden
+Altprofile nicht erneut importiert. Alte Werte werden nur nach gesonderter
+Zustimmung gezielt bereinigt.
+
+Der bestehende KVS-Pfad `d:/rentsch/database/` bleibt für lokale Einstellungen
+unverändert. `estw3_config_v2` enthält:
 
 | Feld | Inhalt |
 | --- | --- |
-| `version` | Ganzzahl `1` |
+| `version` | Ganzzahl `2` |
 | `dataSource` | `0` (CSV), `1` (MariaDB), `3` (mrdb) |
 | `csvPath` | CSV-Verzeichnis |
 | `mqttMode`, `mqttAddress` | MQTT-Bindungsart 0 bis 2 und lokale Adresse |
-| `activeId` | aktive Profil-ID, bei leerer Liste leerer String |
-| `profiles` | Array mit `id`, `name`, `host`, `port`, `database`, `user`, `password` |
+| `activeId` | lokal aktive Profil-ID, bei leerer Auswahl leerer String |
+| `connectionMigration` | Status und Zuordnungen; keine Zugangsdaten |
 
-Quelle, Profile und Auswahl werden in einem KVS-Aufruf geschrieben. Es gibt
-keine neue INI-Datei und keine Änderungen an gemeinsamen Tools oder Fachtabellen.
+Quelle, Auswahl, lokale Einstellungen und Migrationsstatus werden in einem
+KVS-Aufruf geschrieben. Es gibt keine neue INI-Datei und keine Änderungen an
+gemeinsamen Tools oder Fachtabellen.
 Die bisherige instanzbezogene Schlüsselstruktur mit Präfix `estw3_` bleibt
 maßgeblich; es wird keine neue Trennung gemeinsam gestarteter Prozesse eingeführt.
 
-Nur wenn der neue Schlüssel fehlt, werden die bisherigen Schlüssel
+Nur für eine noch nicht abgeschlossene Übernahme werden die bisherigen Schlüssel
 `estw3_maria_host`, `estw3_maria_port`, `estw3_maria_database`,
 `estw3_maria_user` und `estw3_maria_password` eingelesen und als aktive Verbindung
 **Standard** übernommen. Unvollständige Altwerte einschließlich Passwort
@@ -118,14 +141,17 @@ umgestellt. CSV-Pfad, MariaDB-Profile, Auswahl und MQTT-Einstellungen bleiben da
 erhalten. Beim nächsten Speichern wird der Wert `0` geschrieben; `2` wird nicht
 neu vergeben.
 
-Ein vorhandener neuer Gesamtsatz ist allein maßgeblich, auch bei leerer Liste.
-Gelöschte Altprofile werden daher nicht erneut importiert. Beschädigte Daten,
+Ein vorhandener abgeschlossener neuer Gesamtsatz ist allein maßgeblich, auch wenn
+die zentrale Liste leer ist. Altprofile werden daher nach Abschluss nicht erneut
+importiert. Beschädigte Daten,
 unbekannte Versionen, doppelte IDs/Namen und ungültige aktive IDs werden
 abgewiesen. KVS-Lesefehler und doppelte estw3-Schlüssel werden nicht als fehlende
 Konfiguration behandelt. Parsefehler enthalten keine Originaldaten.
 
-Passwörter werden wie bisher unverschlüsselt gespeichert, im Dialog aber
-maskiert. Eine Ausgabe der Konfiguration mit Passwort entfällt. Fehler des
+Passwörter werden ausschließlich im zentralen Profildokument gespeichert, im
+Dialog maskiert und unverändert übertragen. Die Zugriffsbeschränkung der zentralen
+Ablage ist betrieblich sicherzustellen. Eine Ausgabe der lokalen Konfiguration mit
+Passwort entfällt. Fehler des
 Verbindungsaufbaus werden ohne Treiberdetails angezeigt, die Zugangsdaten
 enthalten könnten. Alte Schlüssel werden nicht weitergeschrieben oder gelöscht;
 sie können deshalb weiterhin das alte Passwort enthalten. Alte Programmversionen
@@ -147,30 +173,31 @@ Relevante Änderungen und Entscheidungen gegenüber diesem historischen Stand:
 - `ConfigData` besaß inzwischen zusätzlich `mqtt`. Die Persistenz enthält daher
   das gesamte Setup einschließlich MQTT und CSV statt nur eines MariaDB-Arrays.
 - Mit der Lupenausschnittspeicherung existiert ein sechster Connectorpfad.
-- Der aktuelle Auftrag verlangt sinnvolle Auswahl nach Neu/Löschen. Deshalb
-  wird nach Löschen ein verbleibender Nachbar gewählt; die frühere Forderung des
-  Berichts nach Nichtauswahl wird durch den aktuellen Auftrag ersetzt.
+- Der aktuelle Auftrag erlaubt kein Löschen. Entfallen ist deshalb die frühere
+  Auswahlwahl nach dem Löschen; verbleibt ein leerer oder fehlender Verweis,
+  wird keine Ersatzverbindung automatisch ausgewählt.
 - Neu und Bearbeiten erfolgen im Detailfenster. Erst dessen erfolgreicher
   Abschluss übernimmt den Eintrag in den Setup-Arbeitsbestand; ein Abbruch
   hinterlässt keinen neuen oder teilweise geänderten Eintrag.
 - Namen sind frei wählbar und eindeutig; IDs bleiben davon unabhängig.
 - Ein Persistenzcallback speichert vor dem Schließen. Der Hauptablauf übernimmt
   danach direkt das erfolgreich gespeicherte Ergebnis, statt es erneut einzulesen.
-- Die bestehende Portregel, Klartextspeicherung, die übrigen DataSources und der
-  vollständige Cache-Reset bleiben erhalten. Die Passwortausgabe entfällt.
+- Die aktive Nutzungs-Portregel, die übrigen DataSources und der vollständige
+  Cache-Reset bleiben erhalten. Die lokale Klartextablage der Profile entfällt;
+  die Passwortausgabe bleibt unterbunden.
 
 ## Überprüfung
 
 `configsettings` prüft Altimport einschließlich Sonderzeichen im Passwort,
-unvollständige Altbestände, CRUD, stabile Identität, aktive Auswahl,
+unvollständige Altbestände, Neu/Bearbeiten, stabile Identität, aktive Auswahl,
 Serialisierung/Neustart, leere Listen ohne Reimport, ungültige Namen/IDs,
 beschädigte und unbekannte Formate, Speicherfehler sowie alle DataSources und
 die Migration der MQTT-Bindungsarten. Ein temporärer Dateirundlauf und injizierte
 Speicheradapter verwenden keine produktiven KVS-Daten.
 
 `configsettings_ui` bedient Setup, Liste, Kontextmenü-Aktionen und Detailfenster.
-Es prüft Neu, Bearbeiten, Auswahl, Passwortmaskierung, Löschen mit Ja/Nein,
-Löschen aktiver/inaktiver/letzter Einträge, Namensvalidierung ohne Eingabeverlust,
+Es prüft Neu, Bearbeiten, Auswahl, Passwortmaskierung, das ausschließlich
+vorhandene Bearbeiten-Menü, Namensvalidierung ohne Eingabeverlust,
 Verbindungstest mit den aktuellen Eingaben einschließlich bereinigter Fehler,
 Aktualisierung nach Umbenennen, Speicherfehler mit erneutem Speichern und
 Abbruch auf Detail- und Setup-Ebene. Zusätzlich laufen die bisherigen Setup- und
@@ -184,7 +211,7 @@ Handshake vor Authentifizierung oder SQL; dadurch werden weder Zugangsdaten
 gesendet noch Datenbanken verändert. Ohne aktive Verbindung darf kein Listener
 angesprochen werden.
 
-Prüfstand des Dialogumbaus vom 25. November 2026: Vollständiger CMake/Ninja-Build
+Historischer Prüfstand des Dialogumbaus vom 25. November 2026: Vollständiger CMake/Ninja-Build
 mit Clang 21.1.8 in `.cache/mariadb-verbindungen-build` erfolgreich. Alle 14
 aktivierten CTest-Fälle waren erfolgreich. Nach Ergänzung der Prüfungen für
 Maus-/Tastatur-Kontextziele, leere Listen und erste Neuanlage wurden die drei

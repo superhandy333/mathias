@@ -30,20 +30,28 @@ Aktionen ohne Parameter werden ohne das Datenelement `value` übertragen.
 
 ## Kommandos und Meldungen
 
-Action `1` ist ein **Kommando**: estw3 empfängt es und setzt die Markierung
-des adressierten Elements im Simulationsmodus. Action `100` ist eine **Meldung**:
-estw3 sendet den tatsächlich erreichten Markierungszustand des Elements.
+Action `1` ist ein **Kommando**: estw3 empfängt es und setzt oder entfernt die
+Fahrstraßenauswahlmarkierung des adressierten Elements im Simulationsmodus.
+Action `100` ist eine **Meldung**: estw3 sendet den tatsächlich erreichten
+Fahrstraßenauswahlzustand des Elements.
 Beide Actions gelten ausschließlich für vorhandene Signale und Blindziele der
 aktiven Simulation (`ElementTypId::Signal` und `ElementTypId::Blindziel`).
 
-Die Erweiterung wird in
+Die Erweiterung wurde in
 [Elementmarkierungen per MQTT](../specs/003-element-markierungen/spec.md)
-spezifiziert. Folgende Entscheidungen gelten für die geplante Erweiterung:
+eingeführt und durch
+[Fahrstraßenauswahlmarkierung](../specs/013-fahrstrassenauswahl-markierung/spec.md)
+auf denselben Zustand wie die lokale Fahrstraßenauswahl ausgerichtet. Folgende
+Entscheidungen gelten:
 
-- Die MQTT-Markierung ist ein eigener, sichtbar erkennbarer Zustand unabhängig
-  von der lokalen Fahrstraßenauswahl. Action `100` meldet ausschließlich diesen
-  MQTT-Zustand. Auswahländerungen, Abbrechen und Verarbeiten ändern ihn nicht;
-  MQTT-Kommandos verändern weder die lokale Auswahl noch den Verarbeiten-Button.
+- K1 und die lokale Simulationsauswahl verändern denselben fachlichen
+  Fahrstraßenauswahlzustand. Action `100` meldet ausschließlich diesen Zustand.
+  Lokales Setzen/Entfernen, K1, Abbrechen, Verarbeiten und Reset verändern M100
+  nur bei einem tatsächlichen Zustandswechsel.
+- Die Fahrstraßenauswahl ist unabhängig von der allgemeinen Elementmarkierung,
+  insbesondere den Kreis- und Rollendarstellungen im Edit- und
+  Fahrstraßen-Editmodus. Das Entfernen einer Markierungsart verändert die andere
+  nicht.
 - Beide Actions verwenden nur `0` und `1`. „Markierung negieren“ entfällt
   vollständig; Parameter `2` ist unzulässig.
 - Alle bestehenden anonym verbundenen Clients dürfen gültige Action-1-Kommandos
@@ -53,9 +61,13 @@ spezifiziert. Folgende Entscheidungen gelten für die geplante Erweiterung:
 - Kommandotopic: `estw3/elemente/<id>/1`; Meldungstopic:
   `estw3/elemente/<id>/100`. ID und Action in Topic und Nutzlast stimmen überein.
   Retained Kommandos werden nicht ausgeführt oder gespeichert.
+- Ein formal gültiges K1 für eine vorhandene ID eines anderen Elementtyps wird
+  fachlich abgewiesen, ohne Element-, Auswahl- oder Markierungszustand zu ändern.
+  Die Antwort erfolgt als M999 mit `value=2` und `command_action=1`; unbekannte
+  IDs behalten M999 mit `value=1`.
 
-Der Empfangspfad ist noch nicht implementiert. Die bestehenden Signal-Topics
-und deren Versandregeln bleiben unverändert.
+Der Empfangspfad ist implementiert. Die bestehenden Signal-Topics und deren
+Versandregeln bleiben unverändert.
 
 ## Aktionen
 
@@ -73,7 +85,7 @@ estw3 empfängt Kommandos (K) von der Peripherie.
 | Art | Action | Name | Parameter | Beschreibung | Elementtypen |
 | --- | --- | --- | --- | --- | --- |
 | K | 0 | GetStatus |  | Aktuellen Status anfordern | alle |
-| K | 1 | Markierung | 0: Markierung entfernen<br>1: Markierung setzen |  | Signale, Blindziel |
+| K | 1 | Fahrstraßenauswahlmarkierung | 0: Auswahlmarkierung entfernen<br>1: Auswahlmarkierung setzen |  | Signale, Blindziel |
 | K | 2 | Weiche umstellen | -1 WUL: nach links umstellen<br>0 WU: umstellen<br>1 WUR: nach rechts umstellen |  | Weiche |
 | K | 3 | Weiche auffahren |  | AUFF | Weiche |
 | K | 4 | Aufgefahrene Weiche umstellen |  | AWU | Weiche |
@@ -90,7 +102,7 @@ estw3 sendet Meldungen (M) an die Peripherie.
 
 | Art | Action | Name | Parameter | Beschreibung | Elementtypen |
 | --- | --- | --- | --- | --- | --- |
-| M | 100 | Markiert | 0: nicht markiert<br>1: markiert |  | Signale, Blindziel |
+| M | 100 | Für Fahrstraße ausgewählt | 0: nicht ausgewählt<br>1: ausgewählt |  | Signale, Blindziel |
 | M | 101 | Stellung | -1: Weiche Endlage links<br>0: Weiche keine Endlage<br>1: Weiche Endlage rechts |  | Weiche |
 | M | 102 | Aufgefahren | 0: Weiche ist nicht (mehr) aufgefahren<br>1: Weiche ist aufgefahren |  | Weiche |
 | M | 103 | Motorlauf | -1: Linkslauf<br>0: kein Motorlauf<br>1: Rechtslauf |  | Weiche |

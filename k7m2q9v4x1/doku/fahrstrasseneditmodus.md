@@ -44,6 +44,12 @@ Damit sind alle im Projekt vorgesehenen FahrstrassenElementtypen enthalten.
 
 Im `LupeForm` bleiben alle zur aktuell ausgewählten Fahrstrasse gehörenden FahrstrassenElemente als nicht ausgefüllte Kreise sichtbar. Diejenigen Zuordnungen, deren Typ der aktuellen Auswahl im Typ-SegmentControl entspricht, werden als ausgefüllte Kreise dargestellt. Die Filterung erfolgt anhand der stabilen ID des FahrstrassenElementtyps. Ist keine Fahrstrasse ausgewählt, wird keine fahrstrassenbezogene Elementmarkierung angezeigt.
 
+Diese Kreis-/Rollendarstellung ist die **allgemeine Elementmarkierung** des
+Fahrstraßen-Editors. Sie ist unabhängig von der rechteckigen
+Fahrstraßenauswahlmarkierung des Simulationsmodus. K1/M100 beziehen sich
+ausschließlich auf die Rechteckmarkierung; lokale oder MQTT-Auswahländerungen
+dürfen keine Editor-Kreise verändern.
+
 Die zulässigen Kombinationen aus Elementtyp und FahrstrassenElementtyp sind verbindlich in [datenstrukturen.md](datenstrukturen.md#zulässige-zuordnungen-zu-elementtypen) festgelegt.
 
 ## Bearbeitungsart „Neu“

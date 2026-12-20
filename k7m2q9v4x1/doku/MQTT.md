@@ -128,11 +128,12 @@ keine zusätzliche Laufzeitbibliothek; er nutzt Winsock und die Windows-IP-Helpe
 ## Vorbereitung des späteren Telegrammempfangs
 
 Der Auftrag [Elementmarkierungen per MQTT](../specs/003-element-markierungen/spec.md)
-spezifiziert K1 als eingehendes Kommando und M100 als ausgehende
-Markierungszustandsmeldung. Beide Actions gelten ausschließlich für Signale
-und Blindziele der aktiven Simulation. Die vollständige PUBLISH-Ablehnung ist
-dafür gezielt erweitert: ausschließlich K1 wird empfangen, M100 wird nur
-gesendet.
+spezifiziert K1 als eingehendes Kommando und M100 als ausgehende Meldung. Durch
+[Fahrstraßenauswahlmarkierung](../specs/013-fahrstrassenauswahl-markierung/spec.md)
+gelten beide künftig ausschließlich für dieselbe Fahrstraßenauswahl, die auch
+lokal im Simulationsmodus bedient wird. Zulässig bleiben nur Signale und
+Blindziele. Die vollständige PUBLISH-Ablehnung ist dafür gezielt erweitert:
+K1 wird empfangen, M100 nur gesendet.
 
 **Beschlossene Ausnahme für Action 1:** Alle bisher anonym verbundenen Clients
 dürfen gültige Markierungskommandos auf `estw3/elemente/<id>/1` senden, ohne
@@ -143,9 +144,17 @@ Typ-/Größen-/Projektprüfung, begrenzte Übergabe an die Simulation und Behand
 von Duplikaten gelten weiterhin. Andere eingehende Actions und retained
 Kommandos werden nicht ausgeführt.
 
-Die Markierung ist von der lokalen Fahrstraßenauswahl unabhängig. M100
-meldet ausschließlich ihren tatsächlichen MQTT-Zustand als `0` oder `1` auf
-`estw3/elemente/<id>/100`; eine Negation ist nicht vorgesehen.
+K1 und die lokale Fahrstraßenauswahl verändern denselben Zustand. M100 meldet
+ausschließlich dessen tatsächlichen Wert als `0` oder `1` auf
+`estw3/elemente/<id>/100`; eine Negation ist nicht vorgesehen. Allgemeine
+Elementmarkierungen aus Edit-/Fahrstraßen-Edit bleiben davon unabhängig.
+Ausgewählte Signale und Blindziele werden mit einem eigenständigen
+Rechteckrahmen dargestellt; dessen Farbe ist vorläufig Magenta.
+
+Ein K1 für eine vorhandene ID eines unzulässigen Elementtyps wird nicht als
+Verbindungsfehler behandelt. Es erhält M999 mit `value=2` und
+`command_action=1`; unbekannte IDs behalten M999 `value=1`. In beiden Fällen
+bleiben alle Element- und Markierungszustände unverändert.
 
 Andere eingehende Actions und fremde PUBLISH-Nachrichten werden weiterhin
 abgewiesen. Die Bindung ist in `MqttSettings` von der Broker-Protokollverarbeitung

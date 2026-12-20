@@ -36,11 +36,34 @@ Stand 2026-12-13: Feature 010 ist implementiert und automatisiert geprüft.
 Die Originalquellen bleiben unverändert; M999 ergänzt sie gemäß der geklärten
 Feature-Spezifikation. Die externe Panel-/UI-Abnahme bleibt offen.
 
+## Spec-Kit-Entwurf: Fahrwegvorschau im Simulationsmodus
+
+- [Spezifikation 018: Vorschauzustand, Stränge, Zeichenalgorithmus und Abnahmekriterien](../specs/018-fahrwegvorschau/spec.md)
+- [Qualitätscheckliste der geklärten Spezifikation](../specs/018-fahrwegvorschau/checklists/requirements.md)
+- [Implementierungsplan mit Constitution-Prüfung](../specs/018-fahrwegvorschau/plan.md)
+- [Aufgabenliste mit Story-Abhängigkeiten und Feld-/Anforderungszuordnung](../specs/018-fahrwegvorschau/tasks.md)
+- [Rechercheentscheidungen](../specs/018-fahrwegvorschau/research.md)
+- [Technischer Entwurfsbericht: Geometrie, Zeichenreihenfolge und Lifecycle](FAHRWEGVORSCHAU_ENTWURF.md)
+- [Flüchtiges Datenmodell](../specs/018-fahrwegvorschau/data-model.md)
+- [Eingabe- und Darstellungsvertrag](../specs/018-fahrwegvorschau/contracts/fahrwegvorschau.md)
+- [Prüfanleitung mit zukünftigen Builds, CTests und Sichtabnahme](../specs/018-fahrwegvorschau/quickstart.md)
+Die Analyseempfehlungen A1/A2 sind übernommen: gespeicherte Anschlussreferenz
+bei Deaktivierung und getrennte nominale Breiten-/Rasterspalt-/Sichtprüfung.
+
+Stand 2026-12-20: spezifiziert und fachlich geklärt. Weichen ausschließlich A+B
+oder A+C; Gleis, Blindziel und Auflöseelement mit ganzem Verlauf, Prellbock mit
+offenen Enden am Querstrich. Explizit vorgegebene Nachbaranschlüsse werden auch
+an schrägen Übergängen durchgehend verbunden. Keine verbindliche Vorschaufarbe,
+keine Implementierung. Planung und Aufgabenableitung abgeschlossen; 40 offene Aufgaben zur Umsetzung und Verifikation.
+
 ## Überblick und Bedienung
 
 - [Fachlicher Überblick](estw.md)
 - [Hauptfenster](mainform.md)
 - [Bedienung der Lupe](lupeform.md)
+- [Element-Kontextmenüs: Menükatalog mit verbindlicher BB/SB-Qualifikation](kontextmenues.md#menükatalog)
+- [Feature 014: Spezifikation des Menükatalogs](../specs/014-element-kontextmenues/spec.md)
+- [Feature 014: Qualitätscheckliste](../specs/014-element-kontextmenues/checklists/requirements.md)
 - [Position der Signal- und Blindzielnamen](lupeform.md#position-der-namensbeschriftungen)
 - [Lupenausschnitte je Projekt](LUPENAUSSCHNITTE.md)
 - [Datensatzdetails und Projektbearbeitung](DETAILBEARBEITUNG.md)
@@ -64,6 +87,7 @@ Feature-Spezifikation. Die externe Panel-/UI-Abnahme bleibt offen.
 - [Lademechanismus](lademechanismus_daten.md)
 - [mrdb als Datenquelle](MRDB.md)
 - [MariaDB-Verbindungen: Auswahl, Verwaltung und Detailfenster](MARIADB_VERBINDUNGEN.md)
+- [Feature 012: zentrale MariaDB-Verbindungsdaten in BigTable](../specs/012-mariadb-bigtable/spec.md)
 - [MQTT-Ausgabe an SignalPanel](MQTT.md)
 - [Maßgebliches Telegrammformat für den MQTT-Versand](telegramme.md)
 
@@ -105,6 +129,46 @@ fachliche Quelle bleibt [telegramme.md](telegramme.md).
 - [MQTT-Vertrag für Kommandos und Meldungen](../specs/003-element-markierungen/contracts/mqtt-markierungen.md)
 - [Prüfanleitung für Elementmarkierungen](../specs/003-element-markierungen/quickstart.md)
 - [Qualitätscheckliste und geklärte Entscheidungen](../specs/003-element-markierungen/checklists/requirements.md)
+
+## Spec-Kit-Feature: Fahrstraßenauswahlmarkierung
+
+- [Spezifikation: K1/M100 als gemeinsame Fahrstraßenauswahl](../specs/013-fahrstrassenauswahl-markierung/spec.md)
+- [Implementierungsplan](../specs/013-fahrstrassenauswahl-markierung/plan.md)
+- [Aufgabenliste](../specs/013-fahrstrassenauswahl-markierung/tasks.md)
+- [Technische Untersuchung](../specs/013-fahrstrassenauswahl-markierung/research.md)
+- [Datenmodell](../specs/013-fahrstrassenauswahl-markierung/data-model.md)
+- [MQTT-Vertrag für K1/M100](../specs/013-fahrstrassenauswahl-markierung/contracts/mqtt-k1-m100.md)
+- [Prüfanleitung](../specs/013-fahrstrassenauswahl-markierung/quickstart.md)
+
+## Spec-Kit-Feature: Auswahlrahmen-Geometrie
+
+- [Spezifikation: enger Signal-/Blindziel-Auswahlrahmen](../specs/015-auswahlrahmen-geometrie/spec.md)
+- [Implementierungsplan](../specs/015-auswahlrahmen-geometrie/plan.md)
+- [Aufgabenliste](../specs/015-auswahlrahmen-geometrie/tasks.md)
+- [Technische Untersuchung](../specs/015-auswahlrahmen-geometrie/research.md)
+- [Datenmodell](../specs/015-auswahlrahmen-geometrie/data-model.md)
+- [Darstellungsvertrag](../specs/015-auswahlrahmen-geometrie/contracts/selection-frame-geometry.md)
+- [Prüfanleitung](../specs/015-auswahlrahmen-geometrie/quickstart.md)
+
+## Spec-Kit-Feature: Fahrstraßentyp anzeigen
+
+- [Spezifikation](../specs/016-fahrstrassentyp-anzeigen/spec.md)
+- [Implementierungsplan](../specs/016-fahrstrassentyp-anzeigen/plan.md)
+- [Aufgabenliste](../specs/016-fahrstrassentyp-anzeigen/tasks.md)
+- [Technische Untersuchung](../specs/016-fahrstrassentyp-anzeigen/research.md)
+- [Datenmodell](../specs/016-fahrstrassentyp-anzeigen/data-model.md)
+- [UI-Vertrag](../specs/016-fahrstrassentyp-anzeigen/contracts/route-list-row.md)
+- [Prüfanleitung](../specs/016-fahrstrassentyp-anzeigen/quickstart.md)
+
+## Spec-Kit-Feature: Sichtbarkeit von Simulationsbefehlen
+
+- [Spezifikation](../specs/017-simulationsbefehle-option/spec.md)
+- [Implementierungsplan](../specs/017-simulationsbefehle-option/plan.md)
+- [Aufgabenliste](../specs/017-simulationsbefehle-option/tasks.md)
+- [Technische Untersuchung](../specs/017-simulationsbefehle-option/research.md)
+- [Datenmodell](../specs/017-simulationsbefehle-option/data-model.md)
+- [UI-Vertrag](../specs/017-simulationsbefehle-option/contracts/simulation-command-visibility.md)
+- [Prüfanleitung](../specs/017-simulationsbefehle-option/quickstart.md)
 
 ## Spec-Kit-Feature: Weichenstellung mit Action 6 melden
 

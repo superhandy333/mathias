@@ -12,12 +12,36 @@ Nach einer Implementierung sind Builds und Laufzeittests durch den Agenten erlau
 
 Benutze für MessageBox-Ausgaben die Funktion `showMessage` aus der Klasse Win32Form, falls verfügbar. Ansonsten benutze die Funktion `MessageBox` aus der Windows-API.
 
+Das Dokumentationsfeature für Element-Kontextmenüs steht in
+[Spezifikation 014](specs/014-element-kontextmenues/spec.md) mit
+[Qualitätscheckliste](specs/014-element-kontextmenues/checklists/requirements.md).
+Die dortige BB/SB-Qualifikation wird im Simulationsfenster durch Feature 017
+für die Sichtbarkeit ausgewertet.
+
+Der Entwurf für die Fahrwegvorschau im Simulationsmodus steht in
+[Spezifikation 018](specs/018-fahrwegvorschau/spec.md) mit
+[Qualitätscheckliste](specs/018-fahrwegvorschau/checklists/requirements.md).
+Zum Entwurf gehören [Implementierungsplan](specs/018-fahrwegvorschau/plan.md),
+[Aufgabenliste](specs/018-fahrwegvorschau/tasks.md),
+[Recherche](specs/018-fahrwegvorschau/research.md),
+[Datenmodell](specs/018-fahrwegvorschau/data-model.md),
+[Eingabe-/Darstellungsvertrag](specs/018-fahrwegvorschau/contracts/fahrwegvorschau.md)
+und [Prüfanleitung](specs/018-fahrwegvorschau/quickstart.md).
+Die Analyseempfehlungen A1/A2 sind übernommen: gespeicherte Anschlussreferenz
+bei Deaktivierung und getrennte nominale Breiten-/Rasterspalt-/Sichtprüfung.
+Er umfasst Darstellungszustand und Zeichenalgorithmus. Stand 2026-12-20 sind die
+fachlichen Fragen geklärt: Weichen ausschließlich A+B oder A+C; andere Gleiselemente
+mit ganzem Verlauf und offenen Prellbockenden am Querstrich. Explizit vorgegebene
+Nachbaranschlüsse werden auch an schrägen Übergängen durchgehend verbunden.
+Keine Implementierung und keine verbindliche Farbe.
+
 ## Zusätzliche Dokumente
 
 Für das Projekt gelten zusätzliche Regeln und Vorgaben aus den hier aufgeführten Dateien:
 
 - .agents/mainform.md
 - .agents/lupeform.md
+- [.agents/kontextmenues.md](.agents/kontextmenues.md) – Element-Kontextmenükatalog mit verbindlicher BB/SB-Qualifikation
 - .agents/editmodus.md
 - .agents/fahrstrasseneditmodus.md
 - .agents/rangierstrasse.md
@@ -36,6 +60,28 @@ Für das Projekt gelten zusätzliche Regeln und Vorgaben aus den hier aufgeführ
 - .agents/MRDB.md
 - .agents/MARIADB_VERBINDUNGEN.md
 - .agents/signalbilder-hl.md
+- [.agents/FAHRWEGVORSCHAU_ENTWURF.md](.agents/FAHRWEGVORSCHAU_ENTWURF.md) – technischer Entwurf zu Feature 018, Stand 2026-12-20; keine Implementierungsprüfung
+
+Das Feature für die eigenständige Fahrstraßenauswahlmarkierung ist in
+[Spezifikation 013](specs/013-fahrstrassenauswahl-markierung/spec.md) beschrieben.
+K1/M100 steuern denselben Signal-/Blindziel-Auswahlzustand wie die lokale
+Simulationsbedienung; allgemeine Editor-Markierungen bleiben unabhängig.
+
+Die Geometriekorrektur des Auswahlrahmens ist in
+[Spezifikation 015](specs/015-auswahlrahmen-geometrie/spec.md) beschrieben:
+Signal- und Blindzielrahmen liegen eng am Symbol; beim Signal verläuft die
+namenseitige Kante zwischen Fuß und Bezeichnungstext.
+
+Die Fahrstraßentyp-Anzeige im Dialog „Fahrstrassen“ ist in
+[Spezifikation 016](specs/016-fahrstrassentyp-anzeigen/spec.md) beschrieben.
+Die reine Anzeigespalte `Typ` steht zwischen `FS-ID` und `Bezeichnung` und
+zeigt `Rangier` beziehungsweise `Zug`.
+
+Die Sichtbarkeitsoption für Simulationsbefehle ist in
+[Spezifikation 017](specs/017-simulationsbefehle-option/spec.md) beschrieben.
+Im Menü `Ansicht` steuert `Simulationsbefehle` projektbezogen, ob die im
+Katalog mit `SB` markierten Kontextmenübefehle angezeigt werden. Der
+Standardwert ist deaktiviert.
 
 Weitere Dokumente, Implementierungs- und Untersuchungsberichte (mit dem jeweils
 im Dokument angegebenen historischen Prüfstand):

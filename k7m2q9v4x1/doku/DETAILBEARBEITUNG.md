@@ -15,6 +15,11 @@ Zuordnungsfelder, lassen sich mit Scrollleiste, Mausrad und Pfeiltasten ansehen.
 Die bestehende Typsemantik des Grids gilt weiterhin: Text, Integer, Decimal,
 Bool und ComboBox. Die Liste **Projekte** öffnet beim Doppelklick direkt den
 Dialog **Projekt** mit Stammdaten, Kennzahlen und den Modus-Buttons.
+Die globale und projektspezifische Fahrstraßenliste enthält zwischen `FS-ID`
+und `Bezeichnung` die reine Anzeigespalte `Typ`. Sie zeigt `Rangier` für
+Typ-ID 1 und `Zug` für Typ-ID 2. Die Spalte verändert weder Auswahl,
+Doppelklick, Filter, Persistenz noch Detailbearbeitung; die stabile Fahrstraßen-ID
+bleibt `RowID`.
 Projektstammdaten werden dort gemeinsam über **Speichern** übernommen; die
 übrigen Detailfenster speichern weiterhin jede gültige Eigenschaft sofort.
 
