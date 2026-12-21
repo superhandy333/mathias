@@ -1,8 +1,8 @@
 # Prüfanleitung: Fahrwegvorschau
 
-Stand 2026-12-20: **Planung**, Funktion und neue Testziele sind noch nicht implementiert.
-Die folgenden Befehle und Szenarien sind die verbindlich geplante Prüfführung
-nach Umsetzung, keine bereits erfolgreich ausgeführten Nachweise.
+Stand 2026-12-21: **implementiert**. Die folgenden Befehle und Szenarien definieren
+die Prüfführung. Tatsächlich ausgeführte Nachweise, Fehlerkorrekturen und die
+gesonderte Sichtabnahme stehen im abschließenden Prüfstand unten.
 
 Bezug: [Spezifikation und Abnahmematrix](spec.md#abnahmematrix-und-zuordnung),
 [Datenmodell](data-model.md), [Vertrag](contracts/fahrwegvorschau.md).
@@ -191,9 +191,139 @@ mit austauschbarer technischer Farbe nicht.
 
 ## Tatsächlich ausgeführte Prüfungen und offene Abnahmen
 
-In dieser Planungsphase: Quellen-/Codeprüfung sowie Struktur-, Link- und
+Historischer Planungsstand vom 2026-12-20: Quellen-/Codeprüfung sowie Struktur-, Link- und
 Anforderungsabdeckungsprüfung der Entwurfsdokumente. Keine Builds oder
 Laufzeittests der Funktion ausgeführt; keine UI-Abnahme behauptet.
-Nach Implementierung sind Agenten-Build, die genannten CTests und die manuelle
+Für die Umsetzung sind Agenten-Build, die genannten CTests und die manuelle
 Sichtabnahme auszuführen und getrennt als bestanden/fehlgeschlagen/offen zu
 protokollieren. Die fachliche Farbentscheidung bleibt separat.
+
+## Implementierungsbeginn 2026-12-21 (T001)
+
+Sauberer Git-Arbeitsstand vor Beginn. Baseline: CadForm zeichnet zero vor seinem
+zusätzlichen Paint-Callback; elementLayer und nameLayer waren Kinder von zero.
+SVG exportiert zero einschließlich beider Ebenen; die bisherige interne Reihenfolge
+bleibt beim expliziten Zusammenführen erhalten. Normale Gleisbreite: 8 Modelleinh.
+Signal A liegt lokal rechts, B links; ohne Mirror ist Weichen-B abzweigend.
+Keine Änderung an externen Werkzeugen oder persistierten Structs vorgesehen.
+
+Ausgeführte Baseline: `ctest --test-dir build -R '^(weiche_melder|aufloese_melder|mqtt_markierung|ausschnitt_modell|validation|rangierstrassen|zugstrassen|mqtt)$' --output-on-failure`:
+8/8 bestanden, 121,07 s. Isolierter Build `build/feature018` mit den oben genannten
+Compiler-/Ninja-/RC-Parametern konfiguriert. Erstes US1-Testgerüst nach Behebung
+des Windows-Makrokonflikts `near` kompiliert und erwartungsgemäß wegen fehlender
+Controller-/Geometriesymbole beim Linken gescheitert. Dies ist der dokumentierte
+Rotstand vor der Implementierung, noch kein bestandener Featuretest.
+
+### US1-Prüfcheckpoint (T017/T018)
+
+Anwendung und alle drei neuen Testziele erfolgreich gebaut. US1-Geometrie und
+Bitmaptest bestanden. Der erste Integrationslauf scheiterte beim Abbau seiner
+Bitmap-Fixture (GDI+ war durch das frühere Schließen des CadForm bereits beendet).
+Die Test-Fixture hält jetzt eine eigene GDI+-RAII-Sitzung über die gesamte
+Bitmap-Lebensdauer. Danach der reale Integrationslauf bestanden: Eingabe/Paint,
+SVG, einmalige Vordergrundzeichnung, Redraw, MQTT-Neutralität und unabhängige
+Belegungsänderung, bestätigte/abgebrochene Reset-/Schließabfragen, Modusgrenzen.
+Dies ist ausschließlich US1; Weichen und explizite Verbindungen folgen.
+Die Integration nutzt Projekt-ID 0 und deaktivierte Ansichtsspeicherung; sie
+schreibt keine KVS-Werte und benötigt ausschließlich den eigenen Loopback-Broker.
+
+### US2-Prüfcheckpoint (T019–T024)
+
+Neue Weichen-Vertragstests vor Implementierung ausgeführt: erwartete Ablehnung
+bei `switch selected path`. Nach statischer AB-/AC-Geometrie und typbezogener
+Validierung: Anwendungs-/Testbuild erfolgreich; alle drei Vorschau-CTests und
+`weiche_melder` bestanden (4/4, 15,89 s). Acht Orientierungen und unzulässige
+Kombinationen geprüft; echte unabhängige Motorfahrt durch fehlende Endlage bis
+zur Gegenlage sowie Verschlusszustand ohne Vorschau-Betriebsänderung geprüft.
+US3-Anschluss- und vollständige Zoomprüfung noch nicht Bestandteil dieses Stands.
+
+### US3-Prüfcheckpoint (T025–T036)
+
+Erste Anschluss-Vertragstests vor Implementierung bei `explicit neighbor`
+erwartungsgemäß fehlgeschlagen. Nach atomarer Endprüfung/Kanonisierung und
+linearer Montage expliziter offener/geschlossener Ketten: 3/3 neue CTests
+bestanden (16,41 s); Galerie mit `--gallery-smoke` erfolgreich aufgebaut und
+kontrolliert geschlossen. Die vollständige Bestandsregression folgt separat.
+
+Die Referenzmessung verlangte eine Anpassung des technischen Abstands:
+2 Pixel scheiterten horizontal bei Zoom 0,1; 4 Pixel ergaben diagonal bei
+Versatz (0; 0,75) und Zoom 0,1 lediglich 0,875 Pixel freien Rasterspalt.
+Mit `gapPx=5.0` bestehen 3.760 Referenz- und 372 Elementabschnittsmessungen
+über alle 38 Projektierungen und fünf Zoomwerte, jeweils mit zwei Farben.
+Bei Zoom 0,1 werden alle 16 X-/Y-Subpixelkombinationen geprüft. Die nominale
+Breite bleibt `min(1.0,4*z)`, die Gleisbreite `8*z`. 96-DPI-PARGB,
+AntiAlias/PixelOffsetDefault/SourceOver, bilineare Profile mit 1/16-Pixel-Schritt,
+Schwelle 1/255 und mindestens 17 freie Punkte auf jeder Seite gelten unverändert.
+Zu kurze Abschnitte werden ausdrücklich durch längere gleichgerichtete
+Referenzen ergänzt, nicht als direkt am Element vermessen bezeichnet.
+
+Zusätzliche Reviewkorrekturen: Geometrieversion pro CAD-Neuanlage,
+Hash-Lookups für lineare Kettenmontage, echte UI-Thread-Grenze,
+schwache Szenen-/Redraw-Callbacks, Entfernen gelöschter Zuordnungen,
+Cache nach Snapshot/Zoom/Stil/Geometrie/Sichtbarkeit und volle Invalidierung.
+Keine Betriebsmodell-Schreibreferenz im Controller/Geometriekern/Painter,
+keine Persistenz- oder Telegrammänderung. Bei extremer Rückfaltung ohne
+abstandsgetreuen begrenzten Innenanschluss wird vor Commit abgewiesen.
+Die dokumentierten zulässigen Projektierungen benötigen diesen Grenzfall nicht.
+
+## Abschließender Prüfstand 2026-12-21
+
+**Implementierung abgeschlossen, 39 von 40 Aufgaben erledigt. T038 bleibt als
+vollständige manuelle Sichtabnahme offen.** Die Qualitätscheckliste wurde nur
+gelesen; ihre 16 Häkchen werden nicht als Laufzeitnachweis gezählt.
+
+### Tatsächlich ausgeführte Builds und Laufzeittests
+
+- Isolierte Konfiguration und vollständiger Anwendungs-/Testbuild mit den oben
+  dokumentierten CMake-/Clang-/Ninja-Befehlen erfolgreich.
+- Abschlusslauf aller drei neuen und acht ausgewählten Bestands-CTests:
+  **11/11 bestanden**, 136,86 Sekunden. Protokoll im ignorierten Buildverzeichnis:
+  `build/feature018/final-tests.log`, Buildausgabe `final-build.log`.
+- Nach der letzten Geometrieabsicherung und der Formatierung Anwendung und alle
+  Vorschautestziele erneut gebaut; **3/3 Vorschau-CTests bestanden**, 16,20 Sekunden
+  (`formatted-build.log`, `formatted-tests.log`). Der zwischenzeitliche
+  Include-Reihenfolgefehler durch die Formatierung wurde korrigiert:
+  Windows vor GDI+, Winsock2 vor Windows.
+- `estw_fahrwegvorschau_integration_tests.exe --gallery-smoke` erfolgreich;
+  außerdem `--gallery` am echten Windows-Fenster geöffnet, bedient und geschlossen.
+  Eigene Fenster und eigener Broker sind anschließend beendet. Keine fremden
+  Prozesse oder Benutzerdaten verändert.
+- `git diff --check` ohne Inhaltsfehler; lokale Dokumentlinks ohne fehlendes Ziel.
+  Keine `.specify/extensions.yml` vorhanden, daher keine Vor-/Nach-Hooks registriert.
+
+Der bestehende MariaDB-Connector verursacht beim Linken weiterhin den Hinweis
+`skipping imported DllMain symbol`; der Link und die Laufzeittests sind erfolgreich.
+Die Rastertests verwenden den tatsächlich implementierten technischen Stil mit
+5 Pixeln Abstand, nicht den ursprünglichen Entwurfswert von 2 Pixeln.
+
+### Automatisierte Anforderungs- und Bestandserhaltungsnachweise
+
+| Anforderungen / Bestand | Ausgeführter Nachweis |
+| --- | --- |
+| FR-001/002/011 | Zustands-/Anschlussvertrag, atomare Ablehnung, A1-Deaktivierung und explizite Reaktivierung, Clear, Sichtbarkeit, echte bestätigte/abgebrochene Reset-/Schließabfragen, neue Instanz und beide Editmodi. |
+| FR-003/005/006/008/012 | Beide Signalarten A/B/AB, vollständige Gleise/Blindziele/Auflöseelemente, offene Prellbockenden; CAD-Matrixvergleich, 38 Projektierungen und fünf Zoomwerte; getrennte nominale Breiten-/Rasterspaltmessung, zwei Farben mit identischen Messergebnissen. |
+| FR-004, BEST-001/002 | Weiche AB/AC in acht Orientierungen und ungültige Kombinationen; echte Motorfahrt über fehlende Endlage bis Gegenlage, Verschluss und Betriebs-Snapshots; bestehende Melderregression. |
+| FR-007 | Explizite offene/geschlossene Ketten, identische/umgekehrte Paarungen, Endidentität ohne erfundene A-/B-Seite an Ganzgleisen, ungültige Partner/Stränge und Clear ohne Historie; schräge Konturen bei fünf Zoomwerten auf durchgehende Deckung in Viertelpixelschritten geprüft. |
+| FR-009/013, BEST-002/004/005 | Echte LupeForm-Eingabe ohne Betriebszustandsänderung, Loopback-MQTT-Beobachtung mit Verarbeitungsbarriere, unabhängige Belegungs-/Motoränderungen bleiben erhalten; keine neuen Telegramme, Betriebssetter, Persistenzfelder oder Produktbedienelemente. |
+| FR-010, BEST-003 | Pixelvergleich des Vordergrunds ohne Vorschau gegen einmalige Zeichnung der bisherigen Ebenen; Redraw-Weiterleitung, Vorschau-unabhängiger SVG-Inhalt und schwache Callback-Lebensdauer. Vollständige optische Überlagerungsabnahme bleibt T038. |
+| BEST-001 bis BEST-005 | Zusätzlich `weiche_melder`, `aufloese_melder`, `mqtt_markierung`, `ausschnitt_modell`, `validation`, `rangierstrassen`, `zugstrassen`, `mqtt` bestanden. |
+
+### Tatsächlich ausgeführte Sichtprüfung und offene Abnahme T038
+
+Am echten Galeriefenster mit dem Skill `computer-use` geprüft:
+
+| Ansicht / Zoom | Beobachtung |
+| --- | --- |
+| Alle 38 Projektierungen, Zoom 0,5 | Zwei abgesetzte Konturen; Knicke und offene Prellbockenden erkennbar. Bestehende Signale, Blindzielsymbole und Namen bleiben im Vordergrund. |
+| Vorgegebene schräge Nachbarkette, Zoom 1 | Durchgehende Konturen auch am Richtungswechsel; Vorschau folgt dem vorgegebenen Ast unabhängig von der tatsächlich angezeigten Weichenlage. |
+| Gerade, Zoom 10 | Dünne Konturen und freier Abstand zum breiten Gleis erkennbar. |
+| Übersicht bei Zoom 0,1, mit und ohne Gitter | Vorschau bleibt getrennt erkennbar; das vorhandene Gitter überlagert bei diesem Maßstab die Gesamtszene deutlich. Ohne Gitter sind die kleinen Konturen besser beurteilbar. |
+| F1-Ausschnittabruf auf Zoom 1 | Szene und Vorschau korrekt gemeinsam neu gezeichnet; Signal-/Blindzielsymbole und Vorschau bleiben getrennt. |
+
+Dies ist eine **Teilsichtprüfung**, keine vollständige Abnahme der gesamten
+Kombinationsmatrix. Offen bleiben insbesondere alle Einzelvarianten bei Zoom 2/10,
+Signalhälften und Weiche AC über sämtliche Orientierungen sowie sämtliche
+Melder-/Markierungsüberlagerungen und Nachbarkombinationen. T038 wird deshalb
+nicht abgehakt. Die Galerie bietet dafür Projektierungs-/Zoom-/Strangwechsel,
+Ein-/Ausblenden, Betriebsänderungen, Markierungen, Nachbartrennung und Meldertests.
+Die endgültige fachliche Farbkontrastabnahme bleibt außerhalb dieses Features.

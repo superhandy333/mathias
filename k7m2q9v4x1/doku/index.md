@@ -36,7 +36,7 @@ Stand 2026-12-13: Feature 010 ist implementiert und automatisiert geprüft.
 Die Originalquellen bleiben unverändert; M999 ergänzt sie gemäß der geklärten
 Feature-Spezifikation. Die externe Panel-/UI-Abnahme bleibt offen.
 
-## Spec-Kit-Entwurf: Fahrwegvorschau im Simulationsmodus
+## Spec-Kit-Feature: Fahrwegvorschau im Simulationsmodus
 
 - [Spezifikation 018: Vorschauzustand, Stränge, Zeichenalgorithmus und Abnahmekriterien](../specs/018-fahrwegvorschau/spec.md)
 - [Qualitätscheckliste der geklärten Spezifikation](../specs/018-fahrwegvorschau/checklists/requirements.md)
@@ -46,15 +46,63 @@ Feature-Spezifikation. Die externe Panel-/UI-Abnahme bleibt offen.
 - [Technischer Entwurfsbericht: Geometrie, Zeichenreihenfolge und Lifecycle](FAHRWEGVORSCHAU_ENTWURF.md)
 - [Flüchtiges Datenmodell](../specs/018-fahrwegvorschau/data-model.md)
 - [Eingabe- und Darstellungsvertrag](../specs/018-fahrwegvorschau/contracts/fahrwegvorschau.md)
-- [Prüfanleitung mit zukünftigen Builds, CTests und Sichtabnahme](../specs/018-fahrwegvorschau/quickstart.md)
+- [Prüfanleitung mit ausgeführten Builds, CTests und gesonderter Sichtabnahme](../specs/018-fahrwegvorschau/quickstart.md)
 Die Analyseempfehlungen A1/A2 sind übernommen: gespeicherte Anschlussreferenz
 bei Deaktivierung und getrennte nominale Breiten-/Rasterspalt-/Sichtprüfung.
 
-Stand 2026-12-20: spezifiziert und fachlich geklärt. Weichen ausschließlich A+B
+Stand 2026-12-21: implementiert. Weichen ausschließlich A+B
 oder A+C; Gleis, Blindziel und Auflöseelement mit ganzem Verlauf, Prellbock mit
 offenen Enden am Querstrich. Explizit vorgegebene Nachbaranschlüsse werden auch
 an schrägen Übergängen durchgehend verbunden. Keine verbindliche Vorschaufarbe,
-keine Implementierung. Planung und Aufgabenableitung abgeschlossen; 40 offene Aufgaben zur Umsetzung und Verifikation.
+projektinterne Eingabe ohne neuen Bedienauslöser. Controller, Geometrie, Renderer,
+Lebenszyklus und Galerie sind umgesetzt. Tatsächliche automatisierte Prüfergebnisse
+und der gesonderte Stand der Sichtabnahme stehen in der Prüfanleitung; die
+[Aufgabenliste](../specs/018-fahrwegvorschau/tasks.md) führt offene Abnahmen weiter.
+
+## Spec-Kit-Feature: Fahrstraßenauswahl und Alternativvorschau
+
+- [Spezifikation 019: konkrete Fahrstraßenauswahl, Alternativen, Standardkennzeichnung und Verarbeitung](../specs/019-fahrstrassenauswahl-vorschau/spec.md)
+- [Qualitätscheckliste der Spezifikation](../specs/019-fahrstrassenauswahl-vorschau/checklists/requirements.md)
+
+Stand 2026-12-21: Feature 019 ist fachlich spezifiziert und bereit zur Planung.
+Es verwendet die Vorschaugeometrie von Feature 018, ergänzt die konkrete
+Auswahl einer Fahrstraße, bestimmt Standard und Alternativen deterministisch und
+legt Grün für Zug- sowie Blau für Rangierstraßen fest. Die dauerhafte
+Standardkennzeichnung umfasst den Fahrstraßeneditor sowie Local CSV, MariaDB und
+mrdb; Auswahl und Vorschau bleiben flüchtig und werden nach Verarbeitung sowie bei
+Modus- oder Projektwechsel vollständig zurückgesetzt.
+
+Stand 2026-12-21: Controller, Vorschauadapter, Alternativmenü, Editorsteuerung,
+Persistenz für Local CSV/MariaDB/mrdb, ID-basierte Verarbeitung und gemeinsames
+Rücksetzen sind implementiert. Builds und automatisierte Prüfstände stehen in der
+[Prüfanleitung](../specs/019-fahrstrassenauswahl-vorschau/quickstart.md); reale
+MariaDB- und vollständige optische Abnahme bleiben separat auszuweisen.
+
+## Spec-Kit-Feature: Alternative Fahrstraße auswählen
+
+- [Spezifikation 020: Alternativwahl am Startsignal, Vorschauwechsel und Verarbeitung der letzten Wahl](../specs/020-alternative-fahrstrasse/spec.md)
+- [Qualitätscheckliste](../specs/020-alternative-fahrstrasse/checklists/requirements.md)
+
+- [Implementierungsplan mit Constitution-Prüfung](../specs/020-alternative-fahrstrasse/plan.md)
+- [Aufgabenliste mit Story-Abhängigkeiten und Anforderungs-/Feldzuordnung](../specs/020-alternative-fahrstrasse/tasks.md)
+- [Recherche und technische Entscheidungen](../specs/020-alternative-fahrstrasse/research.md)
+- [Flüchtiges Datenmodell und Zustandsübergänge](../specs/020-alternative-fahrstrasse/data-model.md)
+- [UI- und Zustandsvertrag](../specs/020-alternative-fahrstrasse/contracts/alternative-fahrstrasse.md)
+- [Prüfanleitung für spätere Builds, Laufzeitregressionen und manuelle Sichtabnahme](../specs/020-alternative-fahrstrasse/quickstart.md)
+
+Stand 2026-12-21: implementiert und automatisiert verifiziert. Der erhaltende
+Auswahlabgleich, Produktionsverarbeitung, Vorschau, Lebenszyklus und K1/M100 sind
+abgesichert; acht fokussierte CTests und der Anwendungsbuild bestehen.
+Das Feature präzisiert die bestehende Alternativwahl aus Feature 019, insbesondere
+den Erhalt der manuellen Wahl über Menüende und Verarbeitung hinweg. Zug bleibt
+grün, Rangier blau. Geplant sind ein zentraler erhaltender Auswahlabgleich und
+Regressionen mit echter LupeForm, die die tatsächlich angeforderte Route prüfen.
+Die rein manuelle Popup-/Sichtabnahme bleibt offen. Detaillierte Ergebnisse und
+Prüfgrenzen stehen in der
+[Prüfanleitung](../specs/020-alternative-fahrstrasse/quickstart.md).
+Die Analyseempfehlungen U1/E1 sind übernommen: eindeutige Rückgabefälle bei
+entfallener konkreter Wahl und zusätzlicher Produktionspfadnachweis gegen
+Vorabzulassung neben den Betriebswerttests.
 
 ## Überblick und Bedienung
 
@@ -161,6 +209,12 @@ fachliche Quelle bleibt [telegramme.md](telegramme.md).
 - [Prüfanleitung](../specs/016-fahrstrassentyp-anzeigen/quickstart.md)
 
 ## Spec-Kit-Feature: Sichtbarkeit von Simulationsbefehlen
+
+Stand 2026-12-21: Die aktualisierte BB/SB-Tabelle des
+[Menükatalogs](kontextmenues.md#menükatalog) ist in Feature 017 übernommen.
+Sie enthält 35 explizite SB-Einträge einschließlich der neu qualifizierten
+Signal-, Blindziel- und Auflösebefehle. Mit Haken erscheinen BB und SB,
+ohne Haken ausschließlich BB; bestehende Elementtypbedingungen bleiben erhalten.
 
 - [Spezifikation](../specs/017-simulationsbefehle-option/spec.md)
 - [Implementierungsplan](../specs/017-simulationsbefehle-option/plan.md)

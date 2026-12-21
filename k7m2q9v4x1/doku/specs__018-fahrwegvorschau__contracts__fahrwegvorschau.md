@@ -1,6 +1,6 @@
 # Vertrag: Fahrwegvorschau-Eingabe und Darstellung
 
-Stand 2026-12-20; geplanter projektinterner Vertrag, noch nicht implementiert.
+Vertrag vom 2026-12-20; implementiert am 2026-12-21.
 Bezug: [Anforderungen](../spec.md#functional-requirements),
 [Datenmodell](../data-model.md), [Entwurfsbericht](../../../.agents/FAHRWEGVORSCHAU_ENTWURF.md).
 Kein neuer externer Dienst, kein Telegramm und keine Menü-/Maussteuerung.

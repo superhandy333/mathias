@@ -16,6 +16,13 @@ Im FahrstrassenEdit-Modus zeigt das `ToolForm` eine Liste aller im aktuellen Pro
 
 Es muss genau eine Fahrstrasse in der Liste ausgewählt sein, damit ihre FahrstrassenElemente bearbeitet werden können. Die ausgewählte Fahrstrasse ist die allein maßgebliche Fahrstrasse; alle Zuordnungen werden über die stabilen IDs der Fahrstrasse, der Elemente und der FahrstrassenElemente ermittelt. Bei einem Wechsel der ausgewählten Fahrstrasse werden eine eventuell vorhandene FahrstrassenElement-Selektion und die Typauswahl zurückgesetzt und die Markierungen im `LupeForm` anhand der Zuordnungen der neu ausgewählten Fahrstrasse neu aufgebaut.
 
+Im Dialog **Neue Fahrstrasse** beziehungsweise **Fahrstrasse ändern** kann die
+Fahrstraße zusätzlich als **Standardfahrstraße für Start und Ziel** gekennzeichnet
+werden. Die Kennzeichnung ist ein dauerhaft gespeicherter boolescher Wert. Innerhalb
+einer Start-Ziel-Kombination darf höchstens eine Zug- oder Rangierstraße Standard
+sein; null Standardfahrstraßen sind zulässig. Eine Markierung im Simulationsmodus
+ändert den gespeicherten Standard nicht.
+
 Neben der Fahrstrassenliste enthält das `ToolForm` folgende Schaltflächen:
 
 - **Neue Fahrstrasse:** Öffnet ein Eingabefenster, in dem die Daten der neuen Fahrstrasse erfasst werden. Wird das Eingabefenster mit `OK` geschlossen, wird in den Arbeitsdaten des aktuellen Projekts ein neuer Fahrstrassen-Datensatz angelegt und die Fahrstrassenliste entsprechend aktualisiert. Wird das Eingabefenster abgebrochen, werden keine Daten angelegt.
@@ -96,6 +103,11 @@ Beim Verlassen des FahrstrassenEdit-Modus müssen nicht abgeschlossene Bedienzus
 ## Speichern und fachliche Validierung
 
 Beim Speichern wird der vollständige Arbeitsbestand weiterhin anhand aller vorhandenen fachlichen Gültigkeitsregeln für Fahrstrassen geprüft. Festgestellte Unvollständigkeiten oder fachliche Fehler werden dem Benutzer als Hinweise beziehungsweise Warnungen angezeigt. Ein negatives fachliches Prüfergebnis verhindert die Speicherung jedoch nicht: Alle bearbeiteten Fahrstrassen und ihre Fahrstrassenelemente werden im aktuell erreichten Arbeitsstand gespeichert.
+
+Die Standardkennzeichnung wird dabei über Zug- und Rangierstraßen gemeinsam geprüft.
+Mehrere Standards derselben Start-Ziel-Kombination werden als fachliche Warnung
+ausgegeben und alle beteiligten Fahrstraßen in der Prüfliste markiert. Fachliche
+Warnungen behalten den bestehenden nicht blockierenden Speicherablauf.
 
 **Speichern** speichert und schließt bei Erfolg beide Editorfenster. **Nur speichern** nutzt denselben Speicherweg und lässt beide Fenster geöffnet. Nach erfolgreicher Speicherung werden die gespeicherten Datensätze einschließlich dauerhaft vergebener IDs als neuer Vergleichs- und Arbeitsstand übernommen. Fahrstrassenauswahl, Bearbeitungsart, Rolle und Elementselektion bleiben erhalten. Weitere Änderungen können erneut gespeichert werden; **Verwerfen** verwirft ausschließlich Änderungen seit dem letzten erfolgreichen Speichern. Ohne Änderungen bestätigt **Nur speichern** diesen Zustand und lässt den Editor ebenfalls geöffnet.
 

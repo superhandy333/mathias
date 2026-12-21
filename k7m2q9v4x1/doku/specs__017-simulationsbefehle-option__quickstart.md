@@ -27,7 +27,7 @@ ctest --test-dir build -R '^(mqtt_markierung|weiche_melder|validation)$' --outpu
 
 Erwartet:
 
-- Qualifikation/Filtermatrix für `Reset`, Weichen-SB und `HSV -3 Kennlicht`.
+- Qualifikation/Filtermatrix aller 35 katalogisierten SB-Einträge einschließlich Signal, Blindziel und Auflöseelement.
 - BB-Einträge unverändert.
 - Trennlinienfilter erzeugt keine führenden, doppelten oder abschließenden Separatoren.
 - Default false und projektbezogene KVS-Wiederherstellung.
@@ -38,15 +38,18 @@ Erwartet:
 1. Simulation eines Projekts ohne gespeicherten Wert öffnen.
 2. Im Menü `Ansicht` ist `Simulationsbefehle` nicht angehakt.
 3. Signal-Kontextmenü öffnen:
-   - `HSV -3 Kennlicht` ist verborgen.
-   - `HaGT`, `SS`, übrige BB-Einträge und fachliche Trennlinien bleiben sichtbar.
+   - Sämtliche HSV-, BEAA-, BEAB-, BEAF-, FUEM- und ZIF-Einträge sind verborgen.
+   - `HaGT`, `SS`, `VSV 0/100`, `ZS1`, übrige BB-Einträge und fachliche Trennlinien bleiben sichtbar.
 4. Weichen-Kontextmenü öffnen:
    - `Besetzt`, `Vs++`, `Vs--`, `Auffahren`, BEAB- und BEAC-Zustände sind verborgen.
    - `WU`, `WUS`, `WUE` falls verfügbar und `AWU` bleiben sichtbar.
-5. Allgemeines/Gleis-Kontextmenü öffnen:
-   - `Reset` ist verborgen.
+5. Gleis-, Blindziel- und Auflöseelement-Kontextmenüs öffnen:
+   - `Reset` ist überall verborgen.
+   - Beim Blindziel sind die drei ZIF-Einträge verborgen.
+   - Beim Auflöseelement sind `AUF true/false` verborgen.
+   - Die geerbten Gleis-BEA-Befehle bleiben bei allen drei Typen sichtbar.
 6. `Simulationsbefehle` anhaken und ohne Neustart erneut Kontextmenüs öffnen:
-   - genau die angegebenen SB-Einträge erscheinen.
+   - Alle BB-Befehle bleiben sichtbar; zusätzlich erscheinen genau die typbezogenen SB-Einträge der aktualisierten Tabelle.
 7. Option ausschalten:
    - SB-Einträge verschwinden bei nächstem Öffnen.
 8. Projekt schließen und wieder öffnen:
@@ -98,3 +101,41 @@ wurden dadurch als visuell abgenommen bestätigt. Offen bleiben daher:
 
 Die zugehörigen Filter- und Persistenzregeln sind automatisiert geprüft; die
 Win32-Darstellung ist bewusst nicht als bestanden gemeldet.
+
+
+### Katalogaktualisierung und Prüfung 2026-12-21
+
+Auf ausdrücklichen Benutzerauftrag wurden 23 weitere Einträge als SB übernommen:
+18 Signalbefehle (zusätzlich zum bisherigen Kennlicht), drei Blindziel-ZIF-Befehle
+und zwei Auflösebefehle. Zusammen mit Reset und den bisherigen Weichenbefehlen
+umfasst die Katalogliste jetzt 35 explizite SB-Einträge.
+
+Tatsächlich ausgeführt:
+
+```powershell
+cmake --build build --target estw3 estw_mqtt_marking_tests estw_weiche_melder_tests --parallel 2
+ctest --test-dir build -R '^(mqtt_markierung|weiche_melder)$' --output-on-failure
+```
+
+- Anwendungsbuild und beide Testziele erfolgreich. Der Linker meldete die bestehende
+  MariaDB-Connector-Warnung zu einem importierten `DllMain`; der Build wurde abgeschlossen.
+- CTests `mqtt_markierung` und `weiche_melder`: 2/2 bestanden.
+- Erweiterte Laufzeittests prüfen Signal, Blindziel, Auflöseelement und Gleis:
+  exakte SB-Menge, Ausblenden, Erhalt aller BB-Einträge einschließlich IDs und
+  Reihenfolge, vollständige Liste bei aktivierter Option sowie Trennliniennormalisierung.
+  Der bestehende Weichentest bleibt erfolgreich.
+- Statischer Abgleich aller 64 statischen Katalogzeilen einschließlich Trennlinien
+  gegen Code: Elementtyp, Beschriftung, ID und Qualifikation stimmen überein.
+- Relative Dateilinks in Feature 017 geprüft; `git diff --check` ohne Befund.
+
+### Benutzerbestätigte Sichtabnahme 2026-12-21
+
+Der Benutzer hat die Sichtprüfung der aktualisierten Kontextmenüs mit
+„Sichtprüfung: OK“ bestätigt. Damit ist die Sichtabnahme der Katalogaktualisierung
+(T034) abgeschlossen. Diese Bestätigung ist eine Benutzerabnahme; die oben
+aufgeführten Builds und automatisierten Tests wurden vom Agenten ausgeführt.
+
+Die Bestätigung bezieht sich auf die Sichtprüfung. Die im historischen Prüfstand
+vom 2026-12-20 separat offenen Persistenzprüfungen durch Schließen/Wiederöffnen
+und Zwei-Projekt-Isolation werden dadurch nicht als durchgeführt ausgewiesen.
+Persistenz und Bedienausführung wurden bei der Katalogaktualisierung nicht geändert.

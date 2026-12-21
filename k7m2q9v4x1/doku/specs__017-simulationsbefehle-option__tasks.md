@@ -197,3 +197,24 @@ These are different files and can be applied as one parallel batch.
 - Default is false.
 - Qualification is explicit, never inferred by Caption or behavior.
 - Only SB entries in the existing menu list for that element type can be shown or hidden.
+
+
+## Katalogaktualisierung 2026-12-21
+
+- [X] T030 [US1] [US2] Aktualisierte Katalogzuordnung in Spezifikation, Datenmodell,
+  Planung und UI-Vertrag übernehmen (FR-002–FR-004, FR-009; BEST-003).
+- [X] T031 [US1] [US2] 23 zusätzliche SB-Qualifikationen in `lupe/lupesignal.cpp`,
+  `lupe/lupeblind.cpp` und `lupe/lupeaufloese.cpp` setzen; IDs, Beschriftungen,
+  Bedienausführung und BB-Einträge erhalten (FR-002–FR-005; BEST-001, BEST-003).
+- [X] T032 [US1] [US2] Laufzeitregressionen für beide Filterzustände, exakte
+  SB-Mengen, BB-Erhalt und Trennlinien in `tests/mqtt_marking_tests.cpp` erweitern;
+  Auflöseelement in das bestehende Testziel einbinden (FR-002–FR-005; BEST-003).
+- [X] T033 Anwendungsbuild, zwei relevante CTests und vollständigen statischen
+  Katalogabgleich ausführen; Ergebnisse getrennt von manueller Abnahme in
+  `quickstart.md` dokumentieren (FR-002–FR-005, FR-009; BEST-001, BEST-003).
+- [X] T034 Sichtabnahme der aktualisierten Signal-, Blindziel- und Auflösemenüs
+  im Simulationsfenster mit beiden Hakenstellungen ausführen (FR-002–FR-006;
+  BEST-001, BEST-003).
+
+T034: Sichtprüfung durch den Benutzer am 2026-12-21 mit „Sichtprüfung: OK“ bestätigt;
+siehe [Prüfanleitung](quickstart.md#benutzerbestätigte-sichtabnahme-2026-12-21).

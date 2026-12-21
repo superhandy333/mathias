@@ -28,6 +28,7 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 [Mehrere MariaDB-Verbindungen: Anforderungs- und Erweiterungsanalyse](doku/MARIADB_VERBINDUNGEN_ANALYSE.md)  
 [MQTT-Ausgabe an SignalPanel](doku/MQTT.md)  
 [mrdb als Datenquelle](doku/MRDB.md)  
+[Codex sparsamer mit estw3 nutzen](doku/Optimierung Codex.md)  
 [Überblick ESTW](doku/overview.md)  
 [Prompts für KI-Entwicklung estw3](doku/prompts.md)  
 [Rangierstrasse](doku/rangierstrasse.md)  
@@ -176,6 +177,30 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 [Research: Fahrwegvorschau](doku/specs__018-fahrwegvorschau__research.md)  
 [Feature Specification: Fahrwegvorschau im Simulationsmodus](doku/specs__018-fahrwegvorschau__spec.md)  
 [Tasks: Fahrwegvorschau im Simulationsmodus](doku/specs__018-fahrwegvorschau__tasks.md)  
+[Specification Quality Checklist: Fahrstraßenauswahl und Alternativvorschau](doku/specs__019-fahrstrassenauswahl-vorschau__checklists__requirements.md)  
+[Contract: Fahrstraßenauswahl, Alternatives Menu and Preview](doku/specs__019-fahrstrassenauswahl-vorschau__contracts__fahrstrassenauswahl.md)  
+[Phase 1 Data Model: Fahrstraßenauswahl und Alternativvorschau](doku/specs__019-fahrstrassenauswahl-vorschau__data-model.md)  
+[Implementation Plan: Fahrstraßenauswahl und Alternativvorschau](doku/specs__019-fahrstrassenauswahl-vorschau__plan.md)  
+[Quickstart Validation: Fahrstraßenauswahl und Alternativvorschau](doku/specs__019-fahrstrassenauswahl-vorschau__quickstart.md)  
+[Phase 0 Research: Fahrstraßenauswahl und Alternativvorschau](doku/specs__019-fahrstrassenauswahl-vorschau__research.md)  
+[Feature Specification: Fahrstraßenauswahl und Alternativvorschau](doku/specs__019-fahrstrassenauswahl-vorschau__spec.md)  
+[Tasks: Fahrstraßenauswahl und Alternativvorschau](doku/specs__019-fahrstrassenauswahl-vorschau__tasks.md)  
+[Specification Quality Checklist: Alternative Fahrstraße im Simulationsmodus auswählen](doku/specs__020-alternative-fahrstrasse__checklists__requirements.md)  
+[UI- und Zustandsvertrag: Alternative Fahrstraße](doku/specs__020-alternative-fahrstrasse__contracts__alternative-fahrstrasse.md)  
+[Datenmodell: Alternative Fahrstraße](doku/specs__020-alternative-fahrstrasse__data-model.md)  
+[Implementation Plan: Alternative Fahrstraße im Simulationsmodus](doku/specs__020-alternative-fahrstrasse__plan.md)  
+[Prüfanleitung: Alternative Fahrstraße](doku/specs__020-alternative-fahrstrasse__quickstart.md)  
+[Recherche: Alternative Fahrstraße erhalten](doku/specs__020-alternative-fahrstrasse__research.md)  
+[Feature Specification: Alternative Fahrstraße im Simulationsmodus auswählen](doku/specs__020-alternative-fahrstrasse__spec.md)  
+[Tasks: Alternative Fahrstraße im Simulationsmodus auswählen](doku/specs__020-alternative-fahrstrasse__tasks.md)  
+[Specification Quality Checklist: Fahrstraßen-Editor für Edit und Löschen vereinfachen](doku/specs__021-fahrstrassenedit-bedienung__checklists__requirements.md)  
+[UI- und Zustandsvertrag: Fahrstraßen-Editor](doku/specs__021-fahrstrassenedit-bedienung__contracts__fahrstrassenedit-bedienung.md)  
+[Datenmodell: Fahrstraßen-Editor für Edit und Löschen](doku/specs__021-fahrstrassenedit-bedienung__data-model.md)  
+[Implementation Plan: Fahrstraßen-Editor für Edit und Löschen vereinfachen](doku/specs__021-fahrstrassenedit-bedienung__plan.md)  
+[Prüfanleitung: Fahrstraßen-Editor für Edit und Löschen](doku/specs__021-fahrstrassenedit-bedienung__quickstart.md)  
+[Recherche: Fahrstraßen-Editor für Edit und Löschen vereinfachen](doku/specs__021-fahrstrassenedit-bedienung__research.md)  
+[Feature Specification: Fahrstraßen-Editor für Edit und Löschen vereinfachen](doku/specs__021-fahrstrassenedit-bedienung__spec.md)  
+[Tasks: Fahrstraßen-Editor für Edit und Löschen vereinfachen](doku/specs__021-fahrstrassenedit-bedienung__tasks.md)  
 [Telegramme für den MQTT-Datenaustausch](doku/telegramme.md)  
 [Abdeckung der Datenvalidierung](doku/tests__VALIDIERUNG.md)  
 [Weiche – fachliche Zustände und Verschluss](doku/weiche.md)  
@@ -191,5 +216,5 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 
 ## Datum
 
-20\. Dezember 2026
+21\. Dezember 2026
 

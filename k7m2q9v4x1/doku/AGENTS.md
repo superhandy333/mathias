@@ -18,7 +18,7 @@ Das Dokumentationsfeature für Element-Kontextmenüs steht in
 Die dortige BB/SB-Qualifikation wird im Simulationsfenster durch Feature 017
 für die Sichtbarkeit ausgewertet.
 
-Der Entwurf für die Fahrwegvorschau im Simulationsmodus steht in
+Die Fahrwegvorschau im Simulationsmodus steht in
 [Spezifikation 018](specs/018-fahrwegvorschau/spec.md) mit
 [Qualitätscheckliste](specs/018-fahrwegvorschau/checklists/requirements.md).
 Zum Entwurf gehören [Implementierungsplan](specs/018-fahrwegvorschau/plan.md),
@@ -33,7 +33,38 @@ Er umfasst Darstellungszustand und Zeichenalgorithmus. Stand 2026-12-20 sind die
 fachlichen Fragen geklärt: Weichen ausschließlich A+B oder A+C; andere Gleiselemente
 mit ganzem Verlauf und offenen Prellbockenden am Querstrich. Explizit vorgegebene
 Nachbaranschlüsse werden auch an schrägen Übergängen durchgehend verbunden.
-Keine Implementierung und keine verbindliche Farbe.
+Stand 2026-12-21: Controller, Geometrie, Renderer und projektinterne LupeForm-Eingabe
+sind implementiert; automatisierte Prüfstände und verbleibende Sichtabnahme stehen
+in der Prüfanleitung. Keine verbindliche Farbe und kein neuer Bedienauslöser.
+
+Die Erweiterung der Fahrstraßenauswahl im Simulationsmodus steht in
+[Spezifikation 019](specs/019-fahrstrassenauswahl-vorschau/spec.md) mit
+[Qualitätscheckliste](specs/019-fahrstrassenauswahl-vorschau/checklists/requirements.md).
+Sie verbindet die bestehenden Auswahlmarkierungen mit konkreter Fahrstraßenauswahl,
+Alternativen, fahrwegbezogener Vorschau, dauerhafter Standardkennzeichnung und
+vollständigem Rücksetzen. Feature 019 baut auf der Geometrie und dem Renderer von
+Feature 018 auf und legt Grün für Zug- sowie Blau für Rangierstraßen fest.
+Stand 2026-12-21 ist Feature 019 implementiert; Prüfungsergebnisse und offene
+externe bzw. optische Abnahmen stehen in der Prüfanleitung.
+
+Die gezielte Spezifikation zur Auswahl einer alternativen Fahrstraße im
+Simulationsmodus steht in
+[Spezifikation 020](specs/020-alternative-fahrstrasse/spec.md) mit
+[Qualitätscheckliste](specs/020-alternative-fahrstrasse/checklists/requirements.md).
+Sie präzisiert Feature 019: Die letzte manuelle Wahl bleibt über Menüende,
+unveränderte Auswahlabgleiche und Verarbeiten erhalten. Bestehende Farben,
+Vorwahl-, Zulassungs- und Rücksetzregeln bleiben maßgeblich. Stand 2026-12-21: implementiert und automatisiert verifiziert. Anwendungsbuild
+und acht fokussierte CTests sind bestanden; die native Popup-/Sichtabnahme bleibt
+offen. Siehe [Aufgabenliste](specs/020-alternative-fahrstrasse/tasks.md) und
+[Prüfanleitung](specs/020-alternative-fahrstrasse/quickstart.md).
+Zum Entwurf gehören [Implementierungsplan](specs/020-alternative-fahrstrasse/plan.md),
+[Recherche](specs/020-alternative-fahrstrasse/research.md),
+[Datenmodell](specs/020-alternative-fahrstrasse/data-model.md),
+[UI-Vertrag](specs/020-alternative-fahrstrasse/contracts/alternative-fahrstrasse.md)
+und [Prüfanleitung](specs/020-alternative-fahrstrasse/quickstart.md).
+Die Analyseempfehlungen U1/E1 sind übernommen: `nullopt` bei entfallener
+konkreter Wahl desselben Paars auch ohne Kandidaten; zusätzlicher transitiver
+Produktionspfadnachweis gegen Vorabzulassung, getrennt vom Betriebswertvergleich.
 
 ## Zusätzliche Dokumente
 
@@ -60,7 +91,7 @@ Für das Projekt gelten zusätzliche Regeln und Vorgaben aus den hier aufgeführ
 - .agents/MRDB.md
 - .agents/MARIADB_VERBINDUNGEN.md
 - .agents/signalbilder-hl.md
-- [.agents/FAHRWEGVORSCHAU_ENTWURF.md](.agents/FAHRWEGVORSCHAU_ENTWURF.md) – technischer Entwurf zu Feature 018, Stand 2026-12-20; keine Implementierungsprüfung
+- [.agents/FAHRWEGVORSCHAU_ENTWURF.md](.agents/FAHRWEGVORSCHAU_ENTWURF.md) – technischer Entwurf zu Feature 018 mit Implementierungsstand vom 2026-12-21; Prüfprotokoll in der verlinkten Prüfanleitung
 
 Das Feature für die eigenständige Fahrstraßenauswahlmarkierung ist in
 [Spezifikation 013](specs/013-fahrstrassenauswahl-markierung/spec.md) beschrieben.
@@ -81,7 +112,10 @@ Die Sichtbarkeitsoption für Simulationsbefehle ist in
 [Spezifikation 017](specs/017-simulationsbefehle-option/spec.md) beschrieben.
 Im Menü `Ansicht` steuert `Simulationsbefehle` projektbezogen, ob die im
 Katalog mit `SB` markierten Kontextmenübefehle angezeigt werden. Der
-Standardwert ist deaktiviert.
+Standardwert ist deaktiviert. Stand 2026-12-21 ist die aktualisierte
+Katalogzuordnung mit 35 expliziten SB-Einträgen in Feature 017 übernommen:
+Mit Haken sind BB und SB sichtbar, ohne Haken ausschließlich BB;
+bestehende Elementtypbedingungen bleiben erhalten.
 
 Weitere Dokumente, Implementierungs- und Untersuchungsberichte (mit dem jeweils
 im Dokument angegebenen historischen Prüfstand):

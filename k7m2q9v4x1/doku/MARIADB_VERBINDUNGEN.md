@@ -85,6 +85,13 @@ Connectorpfade verwenden denselben Konverter: Test, Laden aller Tabellen,
 Elemente, Fahrstraßen, Projekttexte und Lupenausschnitte. Die bestehenden
 modalen Bearbeitungsabläufe sowie Konfliktprüfungen bleiben erhalten.
 
+`fahrstrassen.standardfahrstrasse` wird beim Laden optional abgefragt, damit
+alte Datenbanken ohne die Spalte weiterhin mit `false` verwendbar bleiben. Vor
+einem Fahrstraßenschreibzugriff wird die Spalte additiv als
+`BOOLEAN NOT NULL DEFAULT 0` angelegt. Die nachfolgende Fahrstraßenaktualisierung
+verwendet dieselbe Transaktion und Konfliktprüfung wie Bezeichnung, Typ und
+Beschreibung.
+
 ## Speicherung und Migration
 
 Die dauerhafte Quelle für MariaDB-Verbindungsprofile ist die BigTable-Datenbank

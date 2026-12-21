@@ -4,9 +4,9 @@
 
 **Created**: 2026-12-20
 
-**Status**: Geklärt – bereit für die Implementierungsplanung; keine Implementierung
+**Status**: Implementiert am 2026-12-21; automatisierte Prüfergebnisse und gesonderte Sichtabnahme siehe [Prüfanleitung](quickstart.md).
 
-**Input**: Einen möglichen Fahrweg vor der Fahrstraßenauswahl und dem Einlaufen
+**Ursprünglicher Spezifikationsauftrag** (Umsetzung durch `$speckit-implement` am 2026-12-21 beauftragt): Einen möglichen Fahrweg vor der Fahrstraßenauswahl und dem Einlaufen
 durch zwei dünne, seitlich abgesetzte Linien je dargestelltem Gleisstrang
 hervorheben. Vorschauzustand und Strangauswahl von tatsächlicher Weichenlage,
 Beanspruchung und anderen Betriebszuständen trennen. Bestehende Geometrien,
@@ -335,7 +335,7 @@ Transformationsprüfungen ergänzen, erlauben aber keine neuen Projektierungen.
 - Vorschau ist weder Fahrstraßenauswahl noch Nachweis positiver Zulassung,
   tatsächlicher Einstellung oder Beanspruchung.
 
-## Prüfstand dieser Spezifikation
+## Historischer Spezifikationsprüfstand vom 2026-12-20
 
 Dokumentation, Bestandsgeometrie und Transformationen wurden gelesen; Anforderungen,
 Quellenverweise und Akzeptanzkriterien geprüft. Anwendungscode und externe

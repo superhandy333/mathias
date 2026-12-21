@@ -124,6 +124,7 @@ Die Projektierungen des Elementtyps **Signal** mit den Unterelementarten `1` und
 |typ_id|Typ der Fahrstrasse. 1 = Rangierstrasse, 2 = Zugstrasse.|x|
 |bezeichnung|Name des Fahrstrassenelementtyps (max. 50 Zeichen)|x|
 |beschreibung|Erläuternder Text als Beschreibung zum Fahrstrassenelementtyp (max. 254 Zeichen)||
+|standardfahrstrasse|Kennzeichnet die bevorzugte Fahrstrasse innerhalb einer Start-Ziel-Kombination. Fehlender Altbestand gilt als `false`; höchstens eine Zug- oder Rangierstrasse der Kombination darf `true` sein.||
 
 
 ## Fahrstrassenelementtypen

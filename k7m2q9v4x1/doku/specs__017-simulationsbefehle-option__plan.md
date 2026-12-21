@@ -40,7 +40,7 @@ Gelesen wurden [AGENTS.md](../../AGENTS.md), [Dokumentationskatalog](../../.agen
 
 **Constraints**: Standard false. Nur Simulationsmodus erhält die Option. Bereits geöffnete Kontextmenüs werden nicht nachträglich verändert. Keine Zustandswirkung durch das Filtermenü. Trennlinien müssen nach Filterung keine unbrauchbaren Leerblöcke erzeugen.
 
-**Scale/Scope**: 12 explizit SB-markierte Einträge: `Reset`; zehn Weichen-SB; ein Signal-SB. Keine Änderung an Ausführungscallbacks, CommandIDs oder BB-Befehlen.
+**Scale/Scope**: 35 explizit SB-markierte Einträge gemäß Katalogaktualisierung 2026-12-21: `Reset`; zehn Weichen-SB; 19 Signal-SB; drei Blindziel-SB; zwei Auflöseelement-SB. Keine Änderung an Ausführungscallbacks, CommandIDs oder BB-Befehlen.
 
 ## Constitution Check
 
@@ -79,7 +79,9 @@ specs/017-simulationsbefehle-option/
 lupe/lupeelement.h             # optionale MenuItem-Qualifikation
 lupe/lupeelement.cpp           # Reset (SB) markieren
 lupe/lupeweiche.cpp            # Weichen-SB-Einträge markieren
-lupe/lupesignal.cpp            # HSV -3 (SB) markieren
+lupe/lupesignal.cpp            # HSV-, BEAA-/BEAB-/BEAF-, FUEM- und ZIF-SB markieren
+lupe/lupeblind.cpp             # ZIF-SB markieren
+lupe/lupeaufloese.cpp          # AUF-SB markieren
 lupeform.h/.cpp                # Ansichtseintrag, KVS und Popupfilter
 tests/weiche_melder_tests.cpp  # vorhandene Weichenmenütests erweitern
 tests/mqtt_marking_tests.cpp   # Signal-/Allgemeinmenütests verifizieren

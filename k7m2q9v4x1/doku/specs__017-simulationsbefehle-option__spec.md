@@ -4,9 +4,11 @@
 
 **Created**: 2026-12-20
 
-**Status**: Draft – fachlich geklärt, bereit zur Planung
+**Status**: Fachlich geklärt; Katalogaktualisierung vom 2026-12-21 übernommen
 
 **Input**: User description: "Der Sichtbarkeitsmenüeintrag „Simulationsbefehle“ soll die im vorhandenen Menükatalog als SB gekennzeichneten Kontextmenübefehle ein- oder ausblenden, projektbezogen speichern und beim Öffnen wiederherstellen. Unklare Zuordnungen offen lassen; nicht implementieren."
+
+**Aktualisierung 2026-12-21**: Auf Benutzerauftrag wird die aktualisierte BB/SB-Zuordnung des Menükatalogs übernommen. Angehakt zeigt `Ansicht > Simulationsbefehle` im Lupenfenster des Simulationsmodus BB und SB; nicht angehakt ausschließlich BB, jeweils unter den bestehenden Elementtypbedingungen.
 
 ## Fachliche Quellen und Bestandserhaltung *(verbindlich)*
 
@@ -43,11 +45,15 @@
 
 Die Katalogtabelle und die frühere „alle BB“-Vorgabe widersprachen sich. Der Benutzer hat am 2026-12-20 geklärt: **Die konkreten SB-Zellen der aktuellen Katalogtabelle sind maßgeblich.**
 
+Der Benutzerauftrag vom 2026-12-21 gibt die aktualisierte Katalogtabelle ausdrücklich zur Übernahme frei. Sie ersetzt die bisherige Liste mit zwölf SB-Einträgen und umfasst jetzt 35 explizite SB-Einträge (gemeinsame Einträge einmal gezählt). Die bisherige Implementierung behandelte die 23 neu qualifizierten Einträge noch als BB; diese Abweichung ist zu beseitigen.
+
 Damit umfasst die verbindliche SB-Menge:
 
 - Alle Elemente: `Reset` (ID 9)
 - Weiche: `Besetzt` (ID 13), `Vs++` (ID 14), `Vs--` (ID 15), `Auffahren` (ID 16), `BEAB None` (ID 17), `BEAB Rangier` (ID 18), `BEAB Zug` (ID 19), `BEAC None` (ID 20), `BEAC Rangier` (ID 21), `BEAC Zug` (ID 22)
-- Signal: `HSV -3 Kennlicht` (ID 13)
+- Signal: `HSV -3 Kennlicht` (ID 13), `HSV -2 freies RS` (ID 14), `HSV -1 RS mit Fahrstr` (ID 15), `HSV 0` (ID 16), `HSV 100` (ID 17), `BEAA None` (ID 21), `BEAA Rangier` (ID 22), `BEAA Zug` (ID 23), `BEAB None` (ID 24), `BEAB Rangier` (ID 25), `BEAB Zug` (ID 26), `BEAF` (ID 27), `FUEM None` (ID 28), `FUEM Rangier` (ID 29), `FUEM Zug_B` (ID 30), `FUEM Zug_R` (ID 31), `ZIF None` (ID 32), `ZIF Rangier` (ID 33), `ZIF Zug` (ID 34)
+- Blindziel: `ZIF None` (ID 14), `ZIF Rangier` (ID 15), `ZIF Zug` (ID 16)
+- Auflöseelement: `AUF true` (ID 14), `AUF false` (ID 15)
 
 Alle übrigen Katalogeinträge bleiben reguläre BB-Befehle oder Trennlinien. Eine spätere Änderung der Qualifikation benötigt eine eigene fachliche Entscheidung; die Laufzeitoption darf keine weiteren Befehle allein aufgrund ihrer Wirkung neu einstufen.
 
@@ -116,7 +122,7 @@ Als Benutzer möchte ich, dass mein gewählter Zustand für dasselbe Projekt bei
 ### Functional Requirements
 
 - **FR-001**: Das Sichtbarkeitsmenü des Simulationsfensters MUSS einen anhakbaren Eintrag `Simulationsbefehle` erhalten.
-- **FR-002**: Die Option MUSS ausschließlich die oben aus der aktuellen Katalogtabelle abgeleitete SB-Menge sichtbar beziehungsweise unsichtbar machen.
+- **FR-002**: Bei angehaktem Eintrag `Ansicht > Simulationsbefehle` im Lupenfenster des Simulationsmodus MÜSSEN die BB- und SB-Befehle des jeweiligen Elements sichtbar sein. Ohne Haken MÜSSEN ausschließlich BB-Befehle sichtbar sein. Maßgeblich ist die oben aus der aktualisierten Katalogtabelle abgeleitete SB-Menge; bestehende Elementtypbedingungen bleiben erhalten.
 - **FR-003**: Reguläre BB-Befehle, Elementnamen, Trennlinien außerhalb der durch SB-Filterung betroffenen Stellen und bestehende Menübedingungen MÜSSEN unverändert bleiben.
 - **FR-004**: Ein SB-Befehl DARF nur dann sichtbar sein, wenn er zusätzlich in der bestehenden Kontextmenüliste des jeweiligen Elementtyps vorhanden ist.
 - **FR-005**: Eine Änderung der Option MUSS auf jedes nachfolgend geöffnete Kontextmenü sofort angewendet werden, ohne Elementzustände, Auswahl, Signalstellung oder Daten zu verändern.

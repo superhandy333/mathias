@@ -125,12 +125,12 @@ specs/018-fahrwegvorschau/
 ```
 
 Die [Aufgabenliste](tasks.md) wurde durch `$speckit-tasks` aus diesem Entwurf abgeleitet;
-40 offene Aufgaben, keine Implementierung. Ergänzende Testhilfe:
+Die Umsetzung ist erfolgt; aktuellen Erledigungs- und Abnahmestand siehe Aufgabenliste und Prüfanleitung. Ergänzende Testhilfe:
 `tests/fahrwegvorschau_test_support.h` für gemeinsame GDI+/UI/In-Memory-Fixtures.
 
 ### Source Code (repository root)
 
-Die folgenden neuen Dateien sind geplant, noch nicht implementiert:
+Die folgenden Dateien bilden die implementierte Modulstruktur:
 
 ```text
 lupe/fahrwegvorschau.h/.cpp           Werttypen, Validierung, Controller
@@ -164,7 +164,9 @@ Integrationstests ohne neuen Produktionsauslöser.
 - [Prüfanleitung](quickstart.md): isolierter Build, neue und bestehende CTests,
   Galerie mit programmatisch vorgegebenen Eingaben und manuelle Sichtabnahme.
 
-Der Plan endet hier. Weder Anwendungscode noch CMake oder Tests wurden geändert.
+Die ursprüngliche Planung endete hier. Umsetzung am 2026-12-21 nach diesem Plan;
+der [Prüfstand](quickstart.md) dokumentiert Builds, Laufzeittests, die rasterbedingt
+auf 5 Pixel erhöhte technische Lücke und die gesonderte Sichtabnahme.
 
 ## Complexity Tracking
 
@@ -172,3 +174,15 @@ Keine Constitution-Verletzung. Die gesonderte Gleitkommazeichnung ist wegen
 Zoom und Elementübergängen erforderlich. Zwei nicht an `zero` angehängte CAD-Wurzeln
 sind nötig, um vorhandene Vordergrundelemente genau einmal nach der Vorschau
 zu zeichnen; Events, Export und Callback-Lebensdauer sind ausdrücklich mitgeplant.
+
+## Implementierungsabgleich 2026-12-21
+
+Die geplanten drei Module, additive LupeForm-Eingabe, getrennten CAD-Wurzeln,
+SVG-Zusammenführung, schwachen Callbacks und drei Testziele sind umgesetzt.
+Die Constitution wurde am Code erneut geprüft: wertbasierte Modellgrenze,
+C++20/RAII, UI-Thread-Besitz, lineare Montage expliziter Ketten und unveränderte
+Betriebs-/Persistenzpfade. Der Rasterspalt erforderte einen technischen Abstand
+von 5 statt ursprünglich 2 Pixeln; die Abnahmeschwelle blieb unverändert.
+Vollständiger Build und elf CTests bestanden; nach letzten Korrekturen die drei
+Vorschautests erneut bestanden. Die vollständige manuelle Sichtabnahme T038
+bleibt nach dokumentierter Teilsichtprüfung offen; siehe [Prüfprotokoll](quickstart.md).

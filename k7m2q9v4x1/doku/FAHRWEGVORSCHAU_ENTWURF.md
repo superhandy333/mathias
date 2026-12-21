@@ -1,8 +1,9 @@
 # Fahrwegvorschau – technischer Entwurfsbericht
 
-Stand 2026-12-20. Recherche und Entwurf zu
-[Feature 018](../specs/018-fahrwegvorschau/spec.md), keine Implementierung und kein
-Laufzeitprüfstand. Die ursprünglichen fachlichen Regeln bleiben in ihren
+Entwurf vom 2026-12-20; implementiert am 2026-12-21 zu
+[Feature 018](../specs/018-fahrwegvorschau/spec.md). Der ausgeführte Laufzeitprüfstand
+steht in der [Prüfanleitung](../specs/018-fahrwegvorschau/quickstart.md).
+Die ursprünglichen fachlichen Regeln bleiben in ihren
 Originaldokumenten; dieser Bericht konkretisiert ausschließlich den geklärten Auftrag.
 
 ## R1 – Flüchtiger Zustand und explizite Verbindungen
@@ -86,7 +87,10 @@ projizieren (verändert Abstand), Partner aus Nähe ermitteln (widerspricht Klä
 
 **Entscheidung:** GDI+-GraphicsPath und Pen mit float-Werten im projektinternen
 Renderer. Technische anfängliche Parameter in Bildschirmkoordinaten:
-`wG=8*z`, `wV=min(1.0, wG/2)`, `g=2.0` Pixel.
+`wG=8*z`, `wV=min(1.0, wG/2)`, ursprünglich `g=2.0` Pixel.
+Die Rastermessung der Implementierung erforderte `g=5.0` Pixel:
+2 Pixel scheiterten horizontal, 4 Pixel diagonal bei Zoom 0,1. Messschwelle
+und Mindestspalt wurden beibehalten; Details im Prüfprotokoll.
 `d=(wG/2+g+wV/2)/z` ist der Modelloffset, Penbreite `wV/z`.
 Gleiche Parameter für einen zusammenhängenden Pfad; keine vorzeitige Rasterrundung.
 
@@ -188,8 +192,13 @@ Anschluss eines frei erfundenen Hover-/MQTT-Auslösers.
 
 ## Prüfstand und Grenzen
 
-Lokale Quellen gelesen und lesend durch einen Rechercheagenten gegengeprüft.
-Keine Anwendungscodeänderung, kein Build und kein Laufzeittest. Entscheidungen
-sind Entwurfsvorgaben und müssen in der Implementierungsphase real verifiziert
-werden. Farbe ist weiterhin nicht fachlich festgelegt. Der Eingabeerzeuger für
-Strangauswahl/Anschlüsse gehört zu einem späteren Auftrag.
+Die Aussagen zur Recherche beschreiben den historischen Entwurfsstand.
+Stand 2026-12-21 sind die drei Produktionsmodule, die LupeForm-Anbindung,
+getrennte CAD-Ebenen, SVG-Zusammenführung und drei neue Testziele implementiert.
+Die Galerie verwendet dieselbe Produktionszeichnung. Zustands-/Geometrie-,
+Raster- und echte Fenster-/MQTT-Prüfungen sind ausgeführt; Ergebnisse und
+verbleibende Sichtabnahme stehen ausschließlich im aktuellen Prüfprotokoll.
+Ein überlanger Innenanschluss ohne begrenzte abstandsgetreue Kontur wird
+vor Commit als Rückfaltung abgewiesen. Die dokumentierten Projektierungen
+benötigen diesen Grenzfall nicht. Farbe und ein späterer Eingabeerzeuger
+bleiben außerhalb des Features.

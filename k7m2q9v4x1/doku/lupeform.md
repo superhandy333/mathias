@@ -57,12 +57,48 @@ unverändert; das Entfernen einer Markierungsart verändert die andere nicht.
 
 - Ein Klick auf ein bereits markiertes Element wählt es ab. Die relative Reihenfolge der verbleibenden Auswahl bleibt erhalten.
 - Ein Klick auf ein weiteres Signal oder Blindziel ergänzt eine Auswahl mit weniger als zwei Elementen.
-- Sind bereits zwei Elemente markiert, beginnt der Klick auf ein drittes zulässiges Element eine neue Auswahl; die bisherigen Markierungen werden entfernt und nur das angeklickte Element bleibt markiert.
+- Sind bereits zwei Elemente markiert, wird der Klick auf ein drittes zulässiges Element ignoriert; bestehende Markierungen, Vorschau und Auswahl bleiben unverändert.
 - Ein Linksklick auf ein Gleis, eine Weiche oder einen sonstigen nicht zulässigen Elementtyp verändert die bestehende Auswahl nicht.
 
-Das `ToolForm` enthält nur im Simulationsmodus den Button **„Verarbeiten“**. Er ist bei keiner oder genau einer Markierung deaktiviert und ausschließlich bei genau zwei Markierungen aktiviert. Beim Verlassen oder Zurücksetzen des Simulationsmodus und nach einer angenommenen oder abgewiesenen Fahrstraßenanforderung werden Auswahl und Buttonzustand zurückgesetzt.
+Das `ToolForm` enthält nur im Simulationsmodus den Button **„Verarbeiten“**. Er ist
+erst verfügbar, wenn aus zwei Markierungen eine konkrete gültige Fahrstraße
+ermittelt wurde. Ein einzelnes Element, keine passende Fahrstraße oder mehrere
+Standardfahrstraßen aktivieren ihn nicht. Beim Verlassen oder Zurücksetzen des
+Simulationsmodus und nach einer angenommenen oder abgewiesenen Fahrstraßenanforderung
+werden Auswahl, Vorschau und Buttonzustand zurückgesetzt.
 
-Beim Verarbeiten werden unabhängig von der Markierungsreihenfolge die projektierten Fahrstraßen ermittelt, deren Fahrstraßenstart und Fahrstraßenziel gemeinsam den beiden markierten Elementen entsprechen. Die Bezeichnung (`Fahrstrasse.Bezeichnung`) jeder passenden Fahrstraße wird vor der Anforderung als eigene Zeile in der Commandline ausgegeben. Das gilt auch bei mehrdeutiger Auswahl oder negativer Zulassungsprüfung. Keine passende Fahrstraße, mehrere Fahrstraßen mit derselben Start-/Zielkombination sowie eine von der zentralen Fahrstraßenlogik nicht annehmbare Anforderung führen anschließend zur Meldung `abgewiesen` in derselben Commandline. Nach Ausgabe des Ablehnungsgrundes werden beide Markierungen entfernt und der Button deaktiviert. Auch bei unvollständiger Auswahl wird nach der Ablehnung eine eventuell vorhandene Markierung entfernt. Die Ausgabe ist in `LupeForm::showSimulationMessage()` gekapselt; hierfür wird keine Messagebox geöffnet.
+Sobald zwei Elemente markiert sind, werden die passenden Zug- und Rangierstraßen
+unabhängig von der Markierungsreihenfolge ermittelt. Genau eine Standardfahrstraße
+wird bevorzugt; ohne Standard wird die erste passende Fahrstraße in bestehender
+Datenreihenfolge gewählt. Mehrere Standardfahrstraßen sind ein Datenfehler und
+sperren die Verarbeitung. Der Rahmen des einzelnen noch unvollständig ausgewählten
+Elements ist weiß; eine konkrete Zugstraße wird grün, eine Rangierstraße blau
+dargestellt.
+
+Die ausgewählte Fahrstraße wird als Vorschauband angezeigt. Die vorhandene
+Vorschaugeometrie aus Feature 018 bleibt maßgeblich; die Fahrstraße liefert nur
+Start A, Ziel B, Signal-Fahrwegelemente A+B, Weichen A+B/A+C nach Sollstellung
+sowie ganze Gleis-/Blindziel-/Auflöseelementverläufe. Das in der verbindlichen
+Fahrstraßenrolle `Aufloese` zugeordnete Auflöseelement bleibt unabhängig von
+einer zusätzlichen Fahrwegzuordnung Teil des Vorschaubands und darf es nicht
+unterbrechen. Der Vorschau- und Auswahlwechsel verändert keine
+betrieblichen Zustände.
+
+Bei mehreren passenden Fahrstraßen enthält das Kontextmenü des ermittelten
+Startelements zusätzlich deren Bezeichner. Die aktuell ausgewählte Fahrstraße ist
+angehakt; eine Standardfahrstraße trägt den Zusatz „Standard“. Ein Wechsel ersetzt
+den gesamten bisherigen Vorschauband und gegebenenfalls die Typfarbe, ohne die
+beiden Elementmarkierungen oder die gespeicherte Standardkennzeichnung zu ändern.
+
+Beim Verarbeiten wird genau die aktuell ausgewählte Fahrstraßen-ID an den
+bestehenden Fahrstraßenmechanismus übergeben; Start-/Zielauflösung und
+Standardauswahl werden nicht erneut ausgeführt. Die Bezeichnung der ausgewählten
+Fahrstraße wird vor der Anforderung in der Commandline ausgegeben. Eine negative
+Zulassungsprüfung führt zur unveränderten Meldung `abgewiesen`. Nach positiver oder
+negativer Bearbeitung werden beide Markierungen, die konkrete Fahrstraße, das
+Vorschauband, die dynamischen Menüeinträge und der Buttonzustand vollständig
+zurückgesetzt. Die Ausgabe ist in `LupeForm::showSimulationMessage()` gekapselt;
+hierfür wird keine Messagebox geöffnet.
 
 Die Meldung enthält den von der zentralen Anforderungsprüfung gelieferten Grund. Bei einer elementbezogenen Ursache lautet sie beispielsweise `abgewiesen: S12 (ID 47) – Signalsperre eingelegt`. Auch bei mehreren verursachenden Elementen wird genau eines genannt: das erste in der Prüfreihenfolge. Allgemeine Ursachen werden ohne Element ausgegeben, beispielsweise `abgewiesen: Keine passende Fahrstraße` oder `abgewiesen: Fahrstraße bereits aktiv`. Die Oberfläche wertet die Zulassungsbedingungen hierfür nicht erneut aus; sie verwendet das zurückgegebene Ergebnis gemäß [fahrstrasse.md](fahrstrasse.md#diagnose-bei-abweisung).
 

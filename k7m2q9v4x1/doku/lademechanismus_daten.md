@@ -13,7 +13,12 @@ Bei Local CSV werden Feldanzahl und UTF-8-Kodierung aller sechs Tabellen vor der
 Feldanzahl Datei, Zeile, erwartete und tatsächliche Feldanzahl; bei ungültigem
 UTF-8 zusätzlich die Feldnummer und den Hinweis, die Datei als UTF-8 zu speichern.
 Die Zeilen- und Feldnummern beginnen bei 1. Fehlerhafte Zeilen werden nicht geladen,
-gültige Zeilen bleiben verfügbar. Die Quelldateien werden dabei nicht verändert.
+gültige Zeilen bleiben verfügbar. Die Quelldateien werden dabei nicht verändert. Beim Laden von `fahrstrassen.csv`
+werden sowohl das ältere Format mit 5 Feldern als auch das erweiterte Format mit
+6 Feldern einschließlich `standardfahrstrasse` akzeptiert. Fehlt das sechste
+Feld, gilt die Kennzeichnung als `false`. Der Fahrstraßeneditor kann ausschließlich
+`fahrstrassen.csv` und `fahrstrassenelemente.csv` atomar aktualisieren; dadurch
+wird die allgemeine Element- oder Projektbearbeitung für Local CSV nicht freigegeben.
 `projekte.csv` erlaubt sowohl das alte Format mit 3 als auch das erweiterte mit
 27 Feldern. `elemente.csv` erwartet weiterhin 19 Felder.
 

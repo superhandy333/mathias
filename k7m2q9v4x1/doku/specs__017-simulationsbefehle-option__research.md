@@ -20,15 +20,17 @@ Bezug: [spec.md](spec.md), [plan.md](plan.md). Der vorhandene Katalog und Code w
 
 ## 3. Verbindliche SB-Menge
 
-**Decision**: Genau die folgenden Einträge qualifizieren:
+**Decision**: Stand 2026-12-21 gilt die aktualisierte Katalogtabelle mit 35 expliziten SB-Einträgen:
 
-- Allgemein: `Reset` ID 9
-- Weiche: `Besetzt` 13, `Vs++` 14, `Vs--` 15, `Auffahren` 16, `BEAB None/Rangier/Zug` 17–19, `BEAC None/Rangier/Zug` 20–22
-- Signal: `HSV -3 Kennlicht` 13
+- Alle Elemente: `Reset` (ID 9)
+- Weiche: `Besetzt` (ID 13), `Vs++` (ID 14), `Vs--` (ID 15), `Auffahren` (ID 16), `BEAB None` (ID 17), `BEAB Rangier` (ID 18), `BEAB Zug` (ID 19), `BEAC None` (ID 20), `BEAC Rangier` (ID 21), `BEAC Zug` (ID 22)
+- Signal: `HSV -3 Kennlicht` (ID 13), `HSV -2 freies RS` (ID 14), `HSV -1 RS mit Fahrstr` (ID 15), `HSV 0` (ID 16), `HSV 100` (ID 17), `BEAA None` (ID 21), `BEAA Rangier` (ID 22), `BEAA Zug` (ID 23), `BEAB None` (ID 24), `BEAB Rangier` (ID 25), `BEAB Zug` (ID 26), `BEAF` (ID 27), `FUEM None` (ID 28), `FUEM Rangier` (ID 29), `FUEM Zug_B` (ID 30), `FUEM Zug_R` (ID 31), `ZIF None` (ID 32), `ZIF Rangier` (ID 33), `ZIF Zug` (ID 34)
+- Blindziel: `ZIF None` (ID 14), `ZIF Rangier` (ID 15), `ZIF Zug` (ID 16)
+- Auflöseelement: `AUF true` (ID 14), `AUF false` (ID 15)
 
-**Rationale**: Diese Menge folgt direkt dem aktuellen Menükatalog. Alle anderen Einträge bleiben BB, einschließlich `WUE`, `HaGT`, übriger Signalwert-Funktionen, Gleis-/Blindziel-/Auflöseelement-Befehle und Trennlinien.
+**Rationale**: Der Benutzerauftrag vom 2026-12-21 ist die ausdrückliche fachliche Freigabe der 23 neuen SB-Zuordnungen. Die ältere Liste mit zwölf Einträgen ist ersetzt. `BES`, `WUE`, `HaGT`, `SS`, `VSV`, `ZS1` und die Gleis-BEA-Einträge bleiben BB. Trennlinien sind keine Befehle.
 
-**Alternatives considered**: `BES`, `HSV 0`, `VSV` oder andere Zustandssetter wegen ihrer Wirkung als SB einstufen ist ausdrücklich nicht beauftragt.
+**Alternatives considered**: Eine Einstufung weiterer Einträge allein nach Wirkung oder Beschriftung bleibt ausgeschlossen.
 
 ## 4. Filterzeitpunkt
 

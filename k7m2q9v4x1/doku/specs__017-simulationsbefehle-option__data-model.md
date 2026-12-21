@@ -42,6 +42,29 @@ CommandIDs sind nicht global eindeutig: ID 13 ist bei Weiche `Besetzt`/SB und be
 | Weiche | 21 | BEAC Rangier |
 | Weiche | 22 | BEAC Zug |
 | Signal | 13 | HSV -3 Kennlicht |
+| Signal | 14 | HSV -2 freies RS |
+| Signal | 15 | HSV -1 RS mit Fahrstr |
+| Signal | 16 | HSV 0 |
+| Signal | 17 | HSV 100 |
+| Signal | 21 | BEAA None |
+| Signal | 22 | BEAA Rangier |
+| Signal | 23 | BEAA Zug |
+| Signal | 24 | BEAB None |
+| Signal | 25 | BEAB Rangier |
+| Signal | 26 | BEAB Zug |
+| Signal | 27 | BEAF |
+| Signal | 28 | FUEM None |
+| Signal | 29 | FUEM Rangier |
+| Signal | 30 | FUEM Zug_B |
+| Signal | 31 | FUEM Zug_R |
+| Signal | 32 | ZIF None |
+| Signal | 33 | ZIF Rangier |
+| Signal | 34 | ZIF Zug |
+| Blindziel | 14 | ZIF None |
+| Blindziel | 15 | ZIF Rangier |
+| Blindziel | 16 | ZIF Zug |
+| Auflöseelement | 14 | AUF true |
+| Auflöseelement | 15 | AUF false |
 
 ## Filterergebnis
 

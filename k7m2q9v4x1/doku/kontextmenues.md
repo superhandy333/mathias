@@ -41,7 +41,7 @@ Beschriftung noch aus einer globalen `CommandID` abgeleitet.
 | --- | --- | --- | --- | --- |
 | Alle Elemente | 1 | `<Elementname>` | BB | — |
 | Alle Elemente | 2 | `BFS` | BB | Befahrbarkeitssperre |
-| Alle Elemente | 3 | `BES` | BB | Besetzt |
+| Alle Elemente | 3 | `BES` | SB | Besetzt |
 | Alle Elemente | 9 | `Reset` | SB | — |
 | Alle Elemente | 0 | `---` | BB | — |
 | Weiche | 10 | `WU` | BB | — |
@@ -66,41 +66,41 @@ Beschriftung noch aus einer globalen `CommandID` abgeleitet.
 | Signal | 12 | `SS` | BB | — |
 | Signal | 0 | `---` | BB | — |
 | Signal | 13 | `HSV -3 Kennlicht` | SB | — |
-| Signal | 14 | `HSV -2 freies RS` | BB | — |
-| Signal | 15 | `HSV -1 RS mit Fahrstr` | BB | — |
-| Signal | 16 | `HSV 0` | BB | — |
-| Signal | 17 | `HSV 100` | BB | — |
+| Signal | 14 | `HSV -2 freies RS` | SB | — |
+| Signal | 15 | `HSV -1 RS mit Fahrstr` | SB | — |
+| Signal | 16 | `HSV 0` | SB | — |
+| Signal | 17 | `HSV 100` | SB | — |
 | Signal | 0 | `---` | BB | — |
 | Signal | 18 | `VSV 0` | BB | — |
 | Signal | 19 | `VSV 100` | BB | — |
 | Signal | 0 | `---` | BB | — |
 | Signal | 20 | `ZS1` | BB | — |
 | Signal | 0 | `---` | BB | — |
-| Signal | 21 | `BEAA None` | BB | — |
-| Signal | 22 | `BEAA Rangier` | BB | — |
-| Signal | 23 | `BEAA Zug` | BB | — |
+| Signal | 21 | `BEAA None` | SB | — |
+| Signal | 22 | `BEAA Rangier` | SB | — |
+| Signal | 23 | `BEAA Zug` | SB | — |
 | Signal | 0 | `---` | BB | — |
-| Signal | 24 | `BEAB None` | BB | — |
-| Signal | 25 | `BEAB Rangier` | BB | — |
-| Signal | 26 | `BEAB Zug` | BB | — |
+| Signal | 24 | `BEAB None` | SB | — |
+| Signal | 25 | `BEAB Rangier` | SB | — |
+| Signal | 26 | `BEAB Zug` | SB | — |
 | Signal | 0 | `---` | BB | — |
-| Signal | 27 | `BEAF` | BB | — |
+| Signal | 27 | `BEAF` | SB | — |
 | Signal | 0 | `---` | BB | — |
-| Signal | 28 | `FUEM None` | BB | — |
-| Signal | 29 | `FUEM Rangier` | BB | — |
-| Signal | 30 | `FUEM Zug_B` | BB | — |
-| Signal | 31 | `FUEM Zug_R` | BB | — |
+| Signal | 28 | `FUEM None` | SB | — |
+| Signal | 29 | `FUEM Rangier` | SB | — |
+| Signal | 30 | `FUEM Zug_B` | SB | — |
+| Signal | 31 | `FUEM Zug_R` | SB | — |
 | Signal | 0 | `---` | BB | — |
-| Signal | 32 | `ZIF None` | BB | — |
-| Signal | 33 | `ZIF Rangier` | BB | — |
-| Signal | 34 | `ZIF Zug` | BB | — |
+| Signal | 32 | `ZIF None` | SB | — |
+| Signal | 33 | `ZIF Rangier` | SB | — |
+| Signal | 34 | `ZIF Zug` | SB | — |
 | Gleis (auch Blindziel und Auflöseelement) | 11 | `BEA None` | BB | — |
 | Gleis (auch Blindziel und Auflöseelement) | 12 | `BEA Rangier` | BB | — |
 | Gleis (auch Blindziel und Auflöseelement) | 13 | `BEA Zug` | BB | — |
 | Blindziel | 0 | `---` | BB | — |
-| Blindziel | 14 | `ZIF None` | BB | — |
-| Blindziel | 15 | `ZIF Rangier` | BB | — |
-| Blindziel | 16 | `ZIF Zug` | BB | — |
+| Blindziel | 14 | `ZIF None` | SB | — |
+| Blindziel | 15 | `ZIF Rangier` | SB | — |
+| Blindziel | 16 | `ZIF Zug` | SB | — |
 | Auflöseelement | 0 | `---` | BB | — |
-| Auflöseelement | 14 | `AUF true` | BB | — |
-| Auflöseelement | 15 | `AUF false` | BB | — |
+| Auflöseelement | 14 | `AUF true` | SB | — |
+| Auflöseelement | 15 | `AUF false` | SB | — |

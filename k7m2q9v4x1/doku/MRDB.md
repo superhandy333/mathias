@@ -55,11 +55,16 @@ Tabellen:
 | `estw_projekte` | Projektstammdaten |
 | `estw_elementtypen` | Elementtypkatalog |
 | `estw_elemente` | Elemente einschließlich aller Eigenschaften |
-| `estw_fahrstrassen` | Rangier- und Zugstraßen |
+| `estw_fahrstrassen` | Rangier- und Zugstraßen einschließlich `STANDARDFAHRSTRASSE` |
 | `estw_fahrstrassenelementtypen` | Fahrstrassenelementtypkatalog |
 | `estw_fahrstrassenelemente` | Zuordnungen und Sollstellungen |
 
 mrdb normalisiert Tabellen- und Spaltenverzeichnisse intern in Großbuchstaben.
+
+Eine ältere `estw_fahrstrassen`-Tabelle mit fünf Spalten bleibt lesbar; fehlende
+`STANDARDFAHRSTRASSE` wird als `false` interpretiert. Beim nächsten
+Fahrstraßenschreibzugriff wird die Spalte im bestehenden Journaling-/Rücksicherungsweg
+ergänzt und anschließend vollständig zurückgelesen und verglichen.
 
 ## Pfad und Fehlerbehandlung
 
