@@ -26,6 +26,7 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 [Form MainFom](doku/mainform.md)  
 [MariaDB-Verbindungen im Setup](doku/MARIADB_VERBINDUNGEN.md)  
 [Mehrere MariaDB-Verbindungen: Anforderungs- und Erweiterungsanalyse](doku/MARIADB_VERBINDUNGEN_ANALYSE.md)  
+[Strukturvergleich der beiden `estw`-Datenbanken](doku/maria-diff.md)  
 [MQTT-Ausgabe an SignalPanel](doku/MQTT.md)  
 [mrdb als Datenquelle](doku/MRDB.md)  
 [Codex sparsamer mit estw3 nutzen](doku/Optimierung Codex.md)  
@@ -201,6 +202,14 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 [Recherche: Fahrstraßen-Editor für Edit und Löschen vereinfachen](doku/specs__021-fahrstrassenedit-bedienung__research.md)  
 [Feature Specification: Fahrstraßen-Editor für Edit und Löschen vereinfachen](doku/specs__021-fahrstrassenedit-bedienung__spec.md)  
 [Tasks: Fahrstraßen-Editor für Edit und Löschen vereinfachen](doku/specs__021-fahrstrassenedit-bedienung__tasks.md)  
+[Specification Quality Checklist: Fahrstrassenliste mit Start, Ziel und Standard erweitern](doku/specs__022-fahrstrassenliste-erweitern__checklists__requirements.md)  
+[Vertrag: Fahrstraßenliste](doku/specs__022-fahrstrassenliste-erweitern__contracts__fahrstrassenliste.md)  
+[Datenmodell: Fahrstraßenlistenansicht](doku/specs__022-fahrstrassenliste-erweitern__data-model.md)  
+[Implementation Plan: Fahrstraßenliste mit Start, Ziel und Standard erweitern](doku/specs__022-fahrstrassenliste-erweitern__plan.md)  
+[Quickstart: Fahrstraßenliste prüfen](doku/specs__022-fahrstrassenliste-erweitern__quickstart.md)  
+[Research: Fahrstraßenliste mit Start, Ziel und Standard](doku/specs__022-fahrstrassenliste-erweitern__research.md)  
+[Feature Specification: Fahrstrassenliste mit Start, Ziel und Standard erweitern](doku/specs__022-fahrstrassenliste-erweitern__spec.md)  
+[Tasks: Fahrstraßenliste mit Start, Ziel und Standard erweitern](doku/specs__022-fahrstrassenliste-erweitern__tasks.md)  
 [Telegramme für den MQTT-Datenaustausch](doku/telegramme.md)  
 [Abdeckung der Datenvalidierung](doku/tests__VALIDIERUNG.md)  
 [Weiche – fachliche Zustände und Verschluss](doku/weiche.md)  
@@ -216,5 +225,5 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 
 ## Datum
 
-21\. Dezember 2026
+23\. Dezember 2026
 
