@@ -19,7 +19,7 @@ Maßgeblich sind [AGENTS.md](../../AGENTS.md), der [Dokumentationskatalog](../..
 | FR-005, BEST-003 | Das bereits vorhandene `Fahrstrasse.Standard` wird nur für die Zellanzeige `x` oder leer ausgewertet; keine Duplizierung der Spalte oder Schreiblogik. | Beide Bool-Werte, Detailänderung und unveränderte Persistenzdaten prüfen. |
 | FR-010, BEST-005 | `Beschreibung` wird aus Header und Zeile entfernt, bleibt aber Teil von `Fahrstrasse` und `detailProperties`. | Listenheader ohne Beschreibung; Detailgrid weiterhin mit ursprünglichem Wert und editierbar gemäß Datenquelle. |
 | FR-011, FR-012, FR-013, BEST-002, BEST-005 | Beide Aufrufwege, stabile `RowID`, Doppelklick, Filter und Aktualisierung bleiben bestehen. Der vorhandene Form- und Detailfluss wird nicht verzweigt. | Bestehende Detailregressionen plus global/projektbezogene Listenprüfung und ID-Auflösung. |
-| FR-014 | Die festen Spaltenbreiten werden so gewählt, dass Start- und Zielnamen sinnvoll lesbar sind; bei größerer Summe bleibt die vorhandene horizontal erreichbare Report-Liste maßgeblich. | Automatisch Headerbreiten prüfen; manuell Seitwärtsscrollen und vollständige Lesbarkeit langer Namen abnehmen. |
+| FR-014 | Die Anfangsbreiten werden auf insgesamt 650 Pixel begrenzt (`Projekt` 100, `Bezeichnung` 110, `Start`/`Ziel` je 100), damit `Standard` im normalen Dialog sofort sichtbar ist; vorhandene Spaltenbreitenanpassung bleibt für lange Namen erhalten. | Automatisch die exakten Anfangsbreiten und Gesamtsumme prüfen; manuell sofortige Sichtbarkeit von `Standard` sowie nachträgliche Verbreiterung abnehmen. |
 | FR-015 | Reine Darstellung; keine Mutationen in Konvertierung, Liste oder Elementauflösung. | Vor-/Nach-Datenvergleich und bestehende Persistenztests. |
 
 ## Technical Context

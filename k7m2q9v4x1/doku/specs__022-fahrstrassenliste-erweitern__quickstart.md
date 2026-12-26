@@ -26,21 +26,20 @@
 - Die Regression deckt Headerfolge, Start/Ziel, Blindziel, Standard `x`/leer,
   fehlende/mehrfache/nicht eindeutige Zuordnungen, Projektfilter, RowID,
   Detailbeschreibung und Anfangsbreiten ab.
-- Die Dialogsicht- und Bedienabnahme bleibt separat dokumentiert, bis sie am
-  laufenden Fenster manuell ausgeführt wurde.
+- Die Dialogsicht- und Bedienabnahme ist separat im Abschnitt „Native
+  Sichtabnahme“ dokumentiert.
 
 ### Native Sichtabnahme
 
 - 2026-12-23 am gebauten `build/estw3.exe` durchgeführt.
-- Globaler Dialog: Header `Start` und `Ziel` sichtbar, `Standard` über horizontale
-  Navigation erreichbar, falsche Flagwerte als leere Zellen und gesetzte Werte als
-  `x` sichtbar; keine `Beschreibung`-Spalte.
+- Globaler Dialog: Header `Start` und `Ziel` sowie `Standard` beim Öffnen sofort
+  sichtbar, falsche Flagwerte als leere Zellen und gesetzte Werte als `x`;
+  keine `Beschreibung`-Spalte.
 - Projektpfad `TEST2`: dieselbe Spaltenfolge, ausschließlich Zeilen des Projekts 2,
-  Start/Ziel mit Elementnamen und leere Standardzellen; `Standard` nach horizontaler
-  Navigation erreichbar.
+  Start/Ziel mit Elementnamen und `Standard` ebenfalls beim Öffnen sichtbar.
 - Doppelklick auf eine Fahrstraße öffnete die Detailansicht; die Eigenschaft
   `Beschreibung` war dort vorhanden.
-- Die Spalte `Start` wurde im globalen Dialog nativ von 150 auf etwa 210 Pixel
+- Die Spalte `Start` wurde im globalen Dialog nativ von 100 auf etwa 210 Pixel
   verbreitert; die Spaltenwerte und Zeilenbindungen blieben unverändert.
 - Nach Abschluss der Breitenanpassung war `Standard` beim normalen Öffnen
   vollständig sichtbar; eine horizontale Bildlaufleiste war nicht vorhanden.

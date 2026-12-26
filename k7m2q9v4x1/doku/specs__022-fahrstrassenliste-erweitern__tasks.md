@@ -19,7 +19,7 @@ Maßgeblich sind [Projektanweisungen](../../AGENTS.md), [Dokumentationskatalog](
 | FR-005, BEST-003 | T006, T007 | T005, T008, T012: `x`/leer und keine Datenmutation |
 | FR-010, BEST-005 | T010 | T009: keine Listenspalte, Beschreibung im Detail erhalten |
 | FR-011 bis FR-013, BEST-002 | Gemeinsamer bestehender Pfad; konsistent angepasst in T003, T004, T005, T010 | T011, T012: beide Aufrufwege, stabile RowID und Aktionen |
-| FR-014 | T014, T016 | T015, T020: Breiten, horizontale Erreichbarkeit und Lesbarkeit |
+| FR-014 | T014, T016 | T015, T020: 100/110-px-Anfangsbreiten, sofort sichtbares `Standard` und anpassbare Lesbarkeit |
 | FR-015, BEST-003, BEST-005 | T006, T007 und unveränderte Persistenzpfade | T008, T012: Datenvergleich und bestehende Tests |
 
 ## Format: `[ID] [P?] [Story] Description`
@@ -115,7 +115,7 @@ Maßgeblich sind [Projektanweisungen](../../AGENTS.md), [Dokumentationskatalog](
 
 ### Tests for User Story 4
 
-- [X] T014 [US4] Add assertions in `tests/detail_tests.cpp` for initial widths of at least 150 pixels for both `Start` and `Ziel` and for unchanged RowID after native column-width interaction where the existing Win32Form test controls permit it
+- [X] T014 [US4] Add assertions in `tests/detail_tests.cpp` for the final initial widths of 100 pixels for both `Start` and `Ziel`, 650 pixels total width, and unchanged RowID after native column-width interaction where the existing Win32Form test controls permit it
 - [X] T015 [US4] Document the required manual width/scroll acceptance steps and remaining visual-only checks in `specs/022-fahrstrassenliste-erweitern/quickstart.md`
 
 ### Implementation for User Story 4
@@ -203,3 +203,7 @@ Because both tasks modify `tests/detail_tests.cpp`, execute them sequentially in
 - Every story task has an exact file path and `[USn]` label.
 - No task creates a new persistent field or changes data storage.
 - Any unexpected changes to application behavior outside the table projection require reassessment against the specification.
+
+## Phase 8: Convergence
+
+- [X] T021 Reconcile the completed T014 width-verification wording with the current 100-pixel `Start`/`Ziel` and 650-pixel total width contract that keeps `Standard` immediately visible; update the affected traceability or verification artifacts without changing application behavior per tasks:T014 and SC-007 (contradicts)
