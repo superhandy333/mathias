@@ -11,6 +11,7 @@ Privates Stellwerkssystem zum Steuern von Modelleisenbahnen.
 ## Speckit
 
 [Projektanweisungen](doku/AGENTS.md)  
+[Unabhängiges Code-Review – DataViewerNew](doku/CodeReview.md)  
 [Datenstrukturen](doku/datenstrukturen.md)  
 [Datensatzdetails](doku/DETAILBEARBEITUNG.md)  
 [Edit-Modus](doku/editmodus.md)  
